@@ -47,8 +47,8 @@ textarea.inp{resize:vertical}
 .tg input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#15151A;transition:left .2s var(--ez)}
 .tg input:checked{background:var(--lime)}.tg input:checked::after{left:20px}
 /* layout */
-.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
-.side{background:#15151A;color:#E9E9E0;padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh;padding-left:250px;box-shadow:inset 250px 0 0 #15151A}
+.side{background:#15151A;color:#E9E9E0;padding:16px 12px;position:fixed;top:0;bottom:0;left:0;width:250px;box-sizing:border-box;z-index:80;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
 .mk{width:40px;height:40px;border-radius:12px;background:var(--lime);color:#15151A;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font:800 17px "Bricolage Grotesque"}
 .brand b{font:800 20px "Bricolage Grotesque";display:block;line-height:1}.brand small{font-size:11px;font-weight:800;letter-spacing:.12em;color:#9a9a90}
@@ -184,7 +184,7 @@ textarea.inp{resize:vertical}
 .rcpt b{font:800 32px "Bricolage Grotesque"}
 .ph{background:#3f8a63}.c2{background:#8b6ae6}.c3{background:#ff9f6b}.c4{background:#5aa9f0}.c5{background:#b8d94a}.c6{background:linear-gradient(150deg,#555,#222)}
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.ed{grid-template-columns:1fr}.prev{position:static}}
-@media (max-width:820px){.app{grid-template-columns:1fr}.side{position:fixed;left:0;top:0;width:260px;z-index:90;transform:translateX(-105%);transition:transform .3s var(--ez)}.side.on{transform:none}.menu{display:inline-flex}.g2,.g3{grid-template-columns:1fr}.form{grid-template-columns:1fr}.content{padding:16px}.top{padding:10px 16px}.ph1 h1{font-size:30px}.srch kbd{display:none}}
+@media (max-width:820px){.app{grid-template-columns:1fr;padding-left:0;box-shadow:none}.side{position:fixed;left:0;top:0;width:260px;z-index:90;transform:translateX(-105%);transition:transform .3s var(--ez)}.side.on{transform:none}.menu{display:inline-flex}.g2,.g3{grid-template-columns:1fr}.form{grid-template-columns:1fr}.content{padding:16px}.top{padding:10px 16px}.ph1 h1{font-size:30px}.srch kbd{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:520px){.kpi b{font-size:28px}.grid.g4 .kpi b{font-size:clamp(20px,6.5vw,30px)}}
 
@@ -2252,7 +2252,7 @@ textarea.cu-in{resize:none;flex:1;min-width:0;resize:none;border-radius:16px;pad
 
 /* Full-screen Umpire App mode */
 body.rl-ump-full .side,body.rl-ump-full .top,body.rl-ump-full .rl-bar{display:none!important}
-body.rl-ump-full .app{grid-template-columns:1fr}
+body.rl-ump-full .app{grid-template-columns:1fr;padding-left:0;box-shadow:none}
 body.rl-ump-full .content{padding:16px;max-width:980px;width:100%;margin:0 auto;gap:14px}
 
 .rl-utop{display:flex;align-items:center;gap:10px;border:3px solid #15151A;border-radius:18px;background:var(--card);padding:10px 14px;box-shadow:3px 3px 0 #15151A;flex-wrap:wrap}
@@ -2514,7 +2514,7 @@ body.rl-ump-full .content{padding:16px;max-width:980px;width:100%;margin:0 auto;
 
 /* Full-screen Chromeless TV Runtime (#/tvlive) */
 body.tv2-full .side,body.tv2-full .top{display:none!important}
-body.tv2-full .app{grid-template-columns:1fr!important}
+body.tv2-full .app{grid-template-columns:1fr!important;padding-left:0!important;box-shadow:none!important}
 body.tv2-full .content{padding:12px 16px!important;gap:10px!important;height:100vh;overflow:hidden;background:#0F1014}
 .tv2-livewrap{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0;min-width:0}
 .tv2-ctrlbar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:6px 10px;background:#1B1C24;border:3px solid #15151A;border-radius:14px;flex:none;min-width:0}
