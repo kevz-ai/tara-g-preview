@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tara G! — Prototype Previews</title>
+<title>Tara G! — Prototype Previews (v51)</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -12,10 +12,10 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:15px;line-height:1.45;padding:32px 20px 64px}
-.wrap{max-width:1040px;margin:0 auto}
+.wrap{max-width:1060px;margin:0 auto}
 .disp{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.02em}
 .nw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:28px}
 .badge{background:var(--lime);border:3px solid var(--bd);border-radius:12px;padding:2px 10px;box-shadow:3px 3px 0 var(--bd)}
 .pill{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--bd);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;background:var(--card);white-space:nowrap}
@@ -23,6 +23,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sys
 .pill.gold{background:var(--gold)}
 .pill.lav{background:var(--lav)}
 .pill.sky{background:var(--sky)}
+.tipbar{background:var(--card);border:3px solid var(--bd);border-radius:14px;box-shadow:3px 3px 0 var(--bd);padding:11px 16px;margin-bottom:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:3px solid var(--bd);border-radius:16px;box-shadow:3px 3px 0 var(--bd);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -39,25 +40,33 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sys
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand disp"><span class="badge">Tara G!</span><span class="nw">Live Prototype Previews</span></div>
+    <div class="brand disp"><span class="badge">Tara G!</span><span class="nw">Live Prototype Previews · v51</span></div>
     <span class="pill mint nw">🎾 🥒 Naga City · Offline-first HTML Specs</span>
   </header>
+
+  <div class="tipbar">
+    <span class="pill nw">🎛️ Tweaks</span>
+    <span>Tap the floating <b>🎛️ Tweaks</b> button (bottom-right) on any screen to switch <b>page states</b> (0 joined, not started, full, live, ended) and <b>user roles</b> (Owner, Host, Umpire, Media, Player) in one click.</span>
+  </div>
 
   <main class="grid">
     <section class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <span class="pill gold nw">Admin CMS · v49</span>
-        <span class="pill nw">35+ screens</span>
+        <span class="pill gold nw">Admin CMS · v51</span>
+        <span class="pill nw">40+ screens</span>
       </div>
-      <h2 class="disp nw">Admin CMS Prototype</h2>
-      <p class="desc">Full club &amp; open-play control center: live queue engine, fair draws, competitions, seasons, kiosk and TV views.</p>
+      <h2 class="disp nw">Admin CMS + TV + Voice</h2>
+      <p class="desc">Live queue engine, Raffle 2.0 (Slot / Wheel / Smash Drop), 1-TV Lobby Master, Offline Voice Packs, Umpire App &amp; Media Drop.</p>
       <div class="links">
-        <a class="qlink" href="tara-g-admin.html#/dashboard">Dashboard</a>
         <a class="qlink" href="tara-g-admin.html#/live">Live control</a>
-        <a class="qlink" href="tara-g-admin.html#/events">Events</a>
-        <a class="qlink" href="tara-g-admin.html#/qmodes">Queue modes</a>
-        <a class="qlink" href="tara-g-admin.html#/seasons">Seasons</a>
-        <a class="qlink" href="tara-g-admin.html#/tv">TV screens</a>
+        <a class="qlink" href="tara-g-admin.html#/tv">TV screens 2.0</a>
+        <a class="qlink" href="tara-g-admin.html#/tvlive">1-TV Lobby Live</a>
+        <a class="qlink" href="tara-g-admin.html#/tvnext">Tale of the Tape</a>
+        <a class="qlink" href="tara-g-admin.html#/raffle">Raffle styles</a>
+        <a class="qlink" href="tara-g-admin.html#/voices">Voice packs</a>
+        <a class="qlink" href="tara-g-admin.html#/ump">Umpire App</a>
+        <a class="qlink" href="tara-g-admin.html#/drop">Media Drop</a>
+        <a class="qlink" href="tara-g-admin.html#/team">Team &amp; roles</a>
       </div>
       <a class="btn" href="tara-g-admin.html">Open Admin CMS →</a>
     </section>
@@ -68,31 +77,31 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sys
         <span class="pill nw">18 pages</span>
       </div>
       <h2 class="disp nw">Website Sketches</h2>
-      <p class="desc">Player-facing site: open play booking, partner registration states, leaderboards, profiles, match history and blog.</p>
+      <p class="desc">Player &amp; sponsor site: open play states, partner registration, Trophy &amp; Raffle Loot showcase, callsigns, and Partner Co-Branding.</p>
       <div class="links">
         <a class="qlink" href="tara-g-website-sketches.html#home">Home</a>
         <a class="qlink" href="tara-g-website-sketches.html#openplay">Open play</a>
         <a class="qlink" href="tara-g-website-sketches.html#register">Register</a>
+        <a class="qlink" href="tara-g-website-sketches.html#profile">Profile + Awards</a>
         <a class="qlink" href="tara-g-website-sketches.html#events">Events</a>
-        <a class="qlink" href="tara-g-website-sketches.html#players">Players</a>
-        <a class="qlink" href="tara-g-website-sketches.html#profile">Profile</a>
+        <a class="qlink" href="tara-g-website-sketches.html#partner">Sponsors</a>
       </div>
       <a class="btn" href="tara-g-website-sketches.html">Open Website Sketches →</a>
     </section>
 
     <section class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <span class="pill lav nw">Courtside Hardware</span>
+        <span class="pill lav nw">Umpire &amp; Court</span>
         <span class="pill nw">Scorer + TV</span>
       </div>
-      <h2 class="disp nw">Scorer &amp; TV Sketches</h2>
-      <p class="desc">Umpire tablet/phone scoring pads (tennis &amp; pickleball, landscape &amp; portrait) and courtside TV scoreboard layouts.</p>
+      <h2 class="disp nw">Scorer &amp; Umpire Flow</h2>
+      <p class="desc">Full-screen Umpire PIN login → Court Called → Auto-start on 1st point → Easy/Pro Scorer → Offline Outbox &amp; Host Takeover.</p>
       <div class="links">
-        <a class="qlink" href="tara-g-scorer-tv-sketches.html#scorer">Umpire scorer</a>
+        <a class="qlink" href="tara-g-scorer-tv-sketches.html#umpapp">Full-Screen Umpire</a>
+        <a class="qlink" href="tara-g-scorer-tv-sketches.html#scorer">4 Live Scorers</a>
         <a class="qlink" href="tara-g-scorer-tv-sketches.html#tv">Courtside TV</a>
-        <a class="qlink" href="tara-g-scorer-tv-sketches.html#states">Match states</a>
       </div>
-      <a class="btn" href="tara-g-scorer-tv-sketches.html">Open Scorer &amp; TV →</a>
+      <a class="btn" href="tara-g-scorer-tv-sketches.html">Open Scorer &amp; Umpire →</a>
     </section>
   </main>
 </div>

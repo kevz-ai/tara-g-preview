@@ -13,11 +13,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system
 .disp{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.02em}
 .nw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--line)}
-.topin{max-width:1220px;margin:0 auto;padding:10px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.topin{max-width:1220px;margin:0 auto;padding:10px 24px;display:flex;gap:10px 12px;align-items:center;flex-wrap:wrap}
 .logo{font-size:24px;white-space:nowrap}.logo b{background:var(--sun);color:#17171C;border:3px solid #17171C;border-radius:10px;padding:0 6px}
-.topin nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:8px}
+.topin nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:8px;min-width:0}
 .topin nav a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;border:2px solid var(--bd);border-radius:999px;padding:2px 10px;background:var(--card);white-space:nowrap}
-.seg{display:inline-flex;border:2px solid var(--bd);border-radius:999px;overflow:hidden;background:var(--card);flex:none}
+.topin nav a.ump-nav{background:var(--sun);color:#17171C;border-color:#17171C}
+.seg{display:inline-flex;border:2px solid var(--bd);border-radius:999px;overflow:hidden;background:var(--card);flex:none;max-width:100%}
 .seg button{border:0;background:transparent;color:var(--ink);font:700 13px "DM Sans";padding:5px 12px;cursor:pointer;white-space:nowrap}
 .seg button.on{background:var(--sun);color:#17171C}
 .ml{margin-left:auto}
@@ -25,13 +26,14 @@ header{max-width:1220px;margin:0 auto;padding:28px 24px 6px}
 header h1{margin:0;font-size:38px}
 header p{color:var(--soft);max-width:780px;margin:8px 0 0}
 main{max-width:1220px;margin:0 auto;padding:20px 24px 80px;display:grid;gap:64px}
+main>section{min-width:0}
 h2{margin:0;font-size:27px}
 h3{margin:34px 0 10px;font-size:21px}
 .tag{display:inline-block;background:var(--sun);color:#17171C;border:2px solid #17171C;border-radius:999px;padding:1px 9px;font:700 11px "DM Sans";margin-left:6px;vertical-align:middle;white-space:nowrap}
 .note{color:var(--soft);margin:6px 0 18px;max-width:820px}
 .cap{font-size:13px;color:var(--soft);margin-top:10px;max-width:330px}
 .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
-.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px;font-size:13px;font-weight:700;color:var(--soft)}
+.controls{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-bottom:22px;font-size:13px;font-weight:700;color:var(--soft);max-width:100%}
 .av{border-radius:50%;border:3px solid #17171C;display:inline-flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque";font-weight:800;color:#17171C;flex:none}
 .avs{display:inline-flex;flex:none}.avs .av+.av{margin-left:-10px}
 .ball{display:inline-block;vertical-align:middle;flex:none}
@@ -39,24 +41,25 @@ h3{margin:34px 0 10px;font-size:21px}
 section:not(.fmt-d) .only-d{display:none!important}
 
 /* ---------- scorer ---------- */
-.instgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(500px,1fr));gap:34px 30px}
-.instgrid.portg{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-@media(max-width:560px){.instgrid{grid-template-columns:1fr}}
-.ih{display:flex;align-items:center;gap:10px;margin-bottom:10px;white-space:nowrap}
-.ih .t{font-size:19px}
+.instgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(500px,100%),1fr));gap:34px 30px}
+.instgrid>div{min-width:0}
+.instgrid.portg{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.ih{display:flex;align-items:center;gap:8px 10px;margin-bottom:10px;flex-wrap:wrap;min-width:0}
+.ih .t{font-size:19px;white-space:nowrap}
 .ih .rl{font-size:12px;color:var(--soft);font-weight:700}
-.rst{margin-left:auto;border:2px solid var(--bd);background:var(--card);color:var(--ink);border-radius:999px;padding:2px 10px;font:700 12px "DM Sans";cursor:pointer;flex:none}
-.dev{position:relative;border:4px solid var(--bd);border-radius:28px;overflow:hidden;box-shadow:6px 6px 0 var(--sh);display:flex;background:var(--card);user-select:none;-webkit-user-select:none}
+.rst{margin-left:auto;border:2px solid var(--bd);background:var(--card);color:var(--ink);border-radius:999px;padding:2px 10px;font:700 12px "DM Sans";cursor:pointer;flex:none;white-space:nowrap}
+.ih .j55{margin-left:0}
+.dev{position:relative;border:4px solid var(--bd);border-radius:28px;overflow:hidden;box-shadow:6px 6px 0 var(--sh);display:flex;background:var(--card);user-select:none;-webkit-user-select:none;max-width:100%}
 .dev.land{width:100%;aspect-ratio:2/1;min-height:270px}
-.dev.port{width:300px;height:600px;flex-direction:column;margin:0 auto}
-.sd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;cursor:pointer;padding:10px;min-width:0}
+.dev.port{width:min(300px,100%);height:600px;flex-direction:column;margin:0 auto}
+.sd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;cursor:pointer;padding:10px;min-width:0;overflow:hidden}
 .sd.r{background:var(--red)}.sd.b{background:var(--blue)}
 .sd:active{filter:brightness(1.12)}
 .pt{font-family:"Bricolage Grotesque";font-weight:800;font-size:92px;line-height:.92}
 .dbl .pt{font-size:78px}
 .gms{font-weight:700;font-size:13px;opacity:.95;min-height:18px;white-space:nowrap}
-.pn{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;white-space:nowrap;max-width:100%}
-.tl{display:flex;flex-direction:column;gap:6px;width:100%;max-width:190px}
+.pn{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;white-space:nowrap;max-width:100%;min-width:0}
+.tl{display:flex;flex-direction:column;gap:6px;width:100%;max-width:190px;min-width:0}
 .tile{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border:2px solid rgba(255,255,255,.4);border-radius:999px;font-weight:700;font-size:14px;background:rgba(255,255,255,.06);cursor:pointer;white-space:nowrap;min-width:0}
 .tile .tn{flex:1;overflow:hidden;text-overflow:ellipsis}
 .tile.sv{border-color:#fff;background:rgba(255,255,255,.22)}
@@ -125,9 +128,9 @@ section:not(.fmt-d) .only-d{display:none!important}
 .mi{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:2px solid var(--line);font-weight:800;font-size:18px;white-space:nowrap}
 .mi .c{margin-left:auto;font:700 12px "DM Sans";color:var(--soft)}
 .mi .ic{width:40px;height:40px;border-radius:12px;border:3px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--card);flex:none}
-.vid{aspect-ratio:16/9;border:3px solid var(--bd);border-radius:16px;background:repeating-linear-gradient(45deg,#ffe3a3 0 10px,#ffd77a 10px 20px);display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
+.vid{aspect-ratio:16/9;border:3px solid var(--bd);border-radius:16px;background:#ffe3a3;display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
 .lessons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.lessons .ph{height:70px;border:3px solid var(--bd);border-radius:12px;background:repeating-linear-gradient(135deg,var(--chip) 0 8px,var(--line) 8px 16px);display:flex;align-items:center;justify-content:center;font-size:22px}
+.lessons .ph{height:70px;border:3px solid var(--bd);border-radius:12px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:22px}
 .lessons .cp{font-size:12px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prog{height:8px;border:2px solid var(--bd);border-radius:8px;overflow:hidden;flex:none}.prog i{display:block;height:100%;width:40%;background:var(--sun)}
 
@@ -157,7 +160,7 @@ section:not(.fmt-d) .only-d{display:none!important}
 /* versus */
 .vs2{display:grid;grid-template-columns:1fr 23cqw 1fr;height:100%}
 .vside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;padding-top:4cqw}
-.vside.r{background:linear-gradient(180deg,var(--red),#5B21B6)}.vside.b{background:linear-gradient(180deg,var(--blue),#0E7490)}
+.vside.r{background:var(--red)}.vside.b{background:var(--blue)}
 .bigph{aspect-ratio:4/5;border:.5cqw solid #fff;border-radius:1.6cqw;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque";font-weight:800;color:#17171C;position:relative;box-shadow:.6cqw .6cqw 0 #17171C}
 .bigph small{font:700 1cqw "DM Sans";opacity:.6;position:absolute;bottom:.8cqw}
 .vname{font-size:4.2cqw;line-height:1}
@@ -180,22 +183,22 @@ section:not(.fmt-d) .only-d{display:none!important}
 .tapehd{background:var(--sun);color:#17171C;text-align:center;font-size:3.2cqw;padding:.7cqw 0;line-height:1.1;border-bottom:.4cqw solid #17171C}
 .tape{display:grid;grid-template-columns:1fr 17cqw 1fr;min-height:0}
 .tcol{display:flex;flex-direction:column;justify-content:center;padding:0 2.6cqw}
-.tcol.l{background:linear-gradient(90deg,#5B21B6,var(--red));text-align:right;align-items:flex-end}
-.tcol.r{background:linear-gradient(270deg,#0E7490,var(--blue));align-items:flex-start}
+.tcol.l{background:var(--red);text-align:right;align-items:flex-end}
+.tcol.r{background:var(--blue);align-items:flex-start}
 .tmid{background:#17171C;display:flex;flex-direction:column;justify-content:center;text-align:center}
 .tr{height:4.3cqw;display:flex;align-items:center;gap:.8cqw;font-weight:700;font-size:1.85cqw;border-bottom:.15cqw solid rgba(255,255,255,.14);width:100%}
 .tcol.l .tr{justify-content:flex-end}
 .tmid .tr{justify-content:center;color:var(--sun);font-size:1.2cqw;letter-spacing:.12em;text-transform:uppercase}
 .tr.nmr{font-family:"Bricolage Grotesque";font-weight:800;font-size:2.6cqw}
 /* prizes */
-.prz{height:100%;background:radial-gradient(circle at 15% 15%,#33334a,#101018 60%);display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:2.4cqw;padding:6.4cqw 3cqw 2cqw;position:relative}
+.prz{height:100%;background:#101018;display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:2.4cqw;padding:6.4cqw 3cqw 2cqw;position:relative}
 .przt{position:absolute;top:1.3cqw;left:0;right:0;text-align:center;font-size:3.4cqw;color:var(--sun)}
 .pc{border-radius:1.8cqw;border:.4cqw solid #17171C;padding:1.4cqw;display:flex;flex-direction:column;align-items:center;gap:.8cqw;box-shadow:.7cqw .7cqw 0 #000}
 .pc.champ{background:var(--sun);color:#17171C;transform:rotate(-2.5deg)}
 .pc .ic{font-size:4.4cqw;line-height:1}
 .pc .tt{font-size:2.6cqw;line-height:1}
 .pc .it{font-weight:700;font-size:1.5cqw}
-.pc .im{width:100%;flex:1;min-height:0;border:.3cqw solid #17171C;border-radius:1.2cqw;background:repeating-linear-gradient(135deg,#fff3cf 0 1cqw,#ffe6a0 1cqw 2cqw);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2cqw}
+.pc .im{width:100%;flex:1;min-height:0;border:.3cqw solid #17171C;border-radius:1.2cqw;background:#ffe6a0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2cqw}
 .slot{border:.25cqw dashed currentColor;border-radius:.8cqw;padding:.4cqw 1.2cqw;font-size:1.1cqw;font-weight:700;opacity:.85}
 .aw{display:flex;flex-direction:column;gap:1.1cqw;justify-content:center}
 .awh{font-size:1.1cqw;font-weight:800;letter-spacing:.12em;color:var(--sun);text-align:center}
@@ -212,7 +215,7 @@ section:not(.fmt-d) .only-d{display:none!important}
 .ticket .pr{font-weight:700;font-size:1.5cqw;padding:.3cqw 0;border-bottom:.2cqw dashed rgba(255,255,255,.5)}
 .ticket .perf{border-top:.3cqw dashed #fff;margin:.4cqw -1.6cqw;opacity:.8}
 .ticket .qrr{display:flex;align-items:center;gap:1.2cqw;justify-content:center}
-.qr{width:6.4cqw;height:6.4cqw;background:repeating-linear-gradient(90deg,#17171C 0 .6cqw,#fff .6cqw 1.2cqw),#fff;border:.4cqw solid #fff;border-radius:.6cqw;flex:none}
+.qr{width:6.4cqw;height:6.4cqw;background:#fff;border:.4cqw solid #fff;border-radius:.6cqw;flex:none}
 /* live tv */
 .sbhead{display:grid;grid-template-columns:var(--avw,7cqw) 1fr 7cqw 7cqw 16cqw;gap:0 2cqw;padding:0 5cqw;font-size:1.3cqw;font-weight:700;opacity:.7}
 .sbrow{display:grid;grid-template-columns:var(--avw,7cqw) 1fr 7cqw 7cqw 16cqw;align-items:center;gap:0 2cqw;padding:1.3cqw 2cqw;margin:0 3cqw}
@@ -259,11 +262,11 @@ section:not(.fmt-d) .only-d{display:none!important}
 .tapetop{display:flex;flex-direction:column;align-items:center;padding:1.3cqw 0 .9cqw}
 .tapet{font-family:"Bricolage Grotesque";font-weight:800;font-size:4.4cqw;line-height:1;color:#fff;text-shadow:.4cqw .4cqw 0 var(--red),.8cqw .8cqw 0 var(--blue);transform:rotate(-2deg);letter-spacing:.01em}
 .tapet em{font-style:normal;color:var(--sun)}
-.ruler{width:36cqw;height:1.3cqw;margin-top:.9cqw;border:.2cqw solid #17171C;border-radius:.3cqw;transform:rotate(-2deg);background:repeating-linear-gradient(90deg,#17171C 0 .16cqw,transparent .16cqw 1.1cqw) top/100% 55% no-repeat,var(--sun);box-shadow:0 0 0 .2cqw var(--sun)}
+.ruler{width:36cqw;height:1.3cqw;margin-top:.9cqw;border:.2cqw solid #17171C;border-radius:.3cqw;transform:rotate(-2deg);background:var(--sun);box-shadow:0 0 0 .2cqw var(--sun)}
 .tr{height:4.1cqw}
 /* club page */
 .clubp{padding:0;overflow:hidden}
-.cover{height:230px;position:relative;background:linear-gradient(0deg,rgba(23,23,28,.88),rgba(230,57,70,.4)),repeating-linear-gradient(135deg,#c9c1b0 0 14px,#b4ab98 14px 28px)}
+.cover{height:230px;position:relative;background:#4A2E4B}
 .cover .wmk{position:absolute;right:-30px;top:-40px;width:300px;opacity:.16;transform:rotate(-10deg)}
 .cover .ph{position:absolute;left:18px;top:14px;color:#fff;font-size:12px;font-weight:700;opacity:.85;white-space:nowrap}
 .cbody{padding:0 24px 24px}
@@ -284,8 +287,8 @@ section:not(.fmt-d) .only-d{display:none!important}
 /* versus v2 */
 .vs3{display:grid;grid-template-columns:1fr 25cqw 1fr;height:100%}
 .vp{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;padding-top:3.4cqw}
-.vp.r{background:linear-gradient(160deg,#A78BFA,var(--red) 40%,#4C1D95)}
-.vp.b{background:linear-gradient(200deg,#22D3EE,var(--blue) 40%,#155E75)}
+.vp.r{background:var(--red)}
+.vp.b{background:var(--blue)}
 .vp>*:not(.vert){position:relative;z-index:1}
 .vert{position:absolute;top:0;bottom:0;writing-mode:vertical-rl;font-family:"Bricolage Grotesque";font-weight:800;font-size:7.4cqw;line-height:1;color:transparent;-webkit-text-stroke:.18cqw rgba(255,255,255,.38);display:flex;align-items:center;letter-spacing:.04em}
 .vp.r .vert{left:.6cqw;transform:rotate(180deg)}
@@ -304,7 +307,7 @@ section:not(.fmt-d) .only-d{display:none!important}
 .meet i.last{width:3cqw;height:3cqw;position:relative;outline:.3cqw solid #17171C;outline-offset:.2cqw}
 .meet i.last::after{content:"LATEST";position:absolute;top:3.6cqw;left:50%;transform:translateX(-50%);font-size:.85cqw;font-weight:800;letter-spacing:.08em}
 /* tale of the tape mma */
-.mma{display:grid;grid-template-rows:auto 1fr;height:100%;background:radial-gradient(circle at 0% 100%,rgba(230,57,70,.55),transparent 45%),radial-gradient(circle at 100% 100%,rgba(47,111,237,.55),transparent 45%),radial-gradient(#22222e 1px,transparent 1.4px) 0 0/1.4cqw 1.4cqw,#101018}
+.mma{display:grid;grid-template-rows:auto 1fr;height:100%;background:#101018}
 .mgrid{display:grid;grid-template-columns:1fr 46cqw 1fr;min-height:0}
 .fighter{position:relative;display:flex;justify-content:center;align-items:flex-end}
 .fighter .cut{position:absolute;bottom:4.6cqw;height:31cqw;width:100%;display:flex;justify-content:center;align-items:flex-end}
@@ -342,9 +345,9 @@ section:not(.fmt-d) .only-d{display:none!important}
 .tpw{display:flex;flex-direction:column;gap:8px}
 .tpm{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;white-space:nowrap}
 .tpm .dl{margin-left:auto;border:2px solid var(--bd);border-radius:999px;padding:2px 10px;font-size:12px;background:var(--card)}
-.tpl{container-type:inline-size;aspect-ratio:9/16;border:4px solid var(--bd);border-radius:20px;overflow:hidden;position:relative;color:#fff;box-shadow:6px 6px 0 var(--sh);background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.25) 50%,rgba(0,0,0,.65)),repeating-linear-gradient(135deg,#6f8a5e 0 12px,#64804f 12px 24px)}
+.tpl{container-type:inline-size;aspect-ratio:9/16;border:4px solid var(--bd);border-radius:20px;overflow:hidden;position:relative;color:#fff;box-shadow:6px 6px 0 var(--sh);background:#4D6B3C}
 .tgal.post .tpl{aspect-ratio:4/5}
-.tgal.trans .tpl{background:repeating-conic-gradient(#cfcfcf 0 25%,#efefef 0 50%) 0 0/18px 18px}
+.tgal.trans .tpl{background:#E5E5E5}
 .tgal.trans .ph{display:none}
 .tpl *{white-space:nowrap}
 .tpl .ph{display:none;position:absolute;top:44%;left:0;right:0;text-align:center;font-size:4.4cqw;font-weight:700;opacity:.55}
@@ -372,7 +375,7 @@ section:not(.fmt-d) .only-d{display:none!important}
 .h2hl{font-size:2.3cqw}
 .h2hs{font-size:1.25cqw;font-weight:700;opacity:.8}
 /* event */
-.evt{height:100%;display:grid;grid-template-columns:1fr 29cqw;background:radial-gradient(circle at 20% 0%,rgba(179,0,27,.55),transparent 50%),radial-gradient(circle at 60% 0%,rgba(26,63,184,.55),transparent 50%),#101018}
+.evt{height:100%;display:grid;grid-template-columns:1fr 29cqw;background:#101018}
 .evl{padding:2.2cqw 2.6cqw;display:flex;flex-direction:column;gap:1.4cqw}
 .evtag{align-self:flex-start;background:var(--sun);color:#17171C;font-weight:800;font-size:1.2cqw;letter-spacing:.12em;border-radius:999px;padding:.3cqw 1.4cqw}
 .evmu{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5cqw}
@@ -405,8 +408,8 @@ section:not(.fmt-d) .only-d{display:none!important}
 .dist{width:150px;height:85px;overflow:hidden;border-radius:6px;position:relative;flex:none;border:2px solid var(--bd)}
 .dist .tv{position:absolute;top:0;left:0;transform:scale(.125);transform-origin:0 0;border-width:7px}
 /* video overlays */
-.tpl.vid{background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.08),transparent 60%),linear-gradient(180deg,#2c3f2a,#3c5a37 45%,#2a3a28)}
-.tgal.trans .tpl.vid{background:repeating-conic-gradient(#cfcfcf 0 25%,#efefef 0 50%) 0 0/18px 18px}
+.tpl.vid{background:#2E452B}
+.tgal.trans .tpl.vid{background:#E5E5E5}
 .rec{position:absolute;top:3cqw;left:50%;transform:translateX(-50%);font-size:3cqw;font-weight:800;color:#fff;opacity:.6;z-index:2}
 .tgal.trans .rec{display:none}
 .safe{position:absolute;left:6cqw;right:6cqw;top:38%;bottom:30%;border:.6cqw dashed rgba(255,255,255,.35);border-radius:3cqw;display:flex;align-items:center;justify-content:center;font-size:3.4cqw;font-weight:700;color:rgba(255,255,255,.45)}
@@ -451,39 +454,115 @@ section:not(.fmt-d) .only-d{display:none!important}
 .cstat small{font-size:2.6cqw;font-weight:800;letter-spacing:.06em}
 .cfoot{font-size:2.8cqw;font-weight:800;letter-spacing:.16em;margin-top:1.8cqw;opacity:.8}
 /* gold: holo foil */
-.tcard.gold{background:linear-gradient(135deg,#fff3b0,#f2c94c 25%,#b8860b 50%,#ffe17a 75%,#c99a1d)}
-.tcard.gold .cin{background:linear-gradient(160deg,#2a1f05,#5c4300 60%,#2a1f05);color:#ffe9a6;border:.8cqw solid #17171C}
-.tcard.gold .cin::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 47%,rgba(255,180,255,.25) 50%,rgba(150,255,255,.25) 53%,transparent 60%);animation:shine 3.2s infinite;pointer-events:none}
+.tcard.gold{background:#F2C94C}
+.tcard.gold .cin{background:#3D2D05;color:#ffe9a6;border:.8cqw solid #17171C}
+.tcard.gold .cin::after{content:"";position:absolute;inset:-50%;background:transparent;animation:shine 3.2s infinite;pointer-events:none}
 @keyframes shine{from{transform:translateX(-40%)}to{transform:translateX(40%)}}
 .tcard.gold .ccn{color:#fff;text-shadow:.5cqw .5cqw 0 #b8860b}
 .tcard.gold .crank{color:#ffd23f}
-.tcard.gold .cph{background:radial-gradient(circle at 50% 40%,#ffd23f,#b8860b 70%);border:.6cqw solid #ffe17a}
+.tcard.gold .cph{background:#D9A418;border:.6cqw solid #ffe17a}
 /* silver: brushed chrome */
-.tcard.silver{background:repeating-linear-gradient(100deg,#f4f6f8 0 .8cqw,#c9ced6 .8cqw 1.6cqw,#e7eaee 1.6cqw 2.4cqw)}
-.tcard.silver .cin{background:linear-gradient(180deg,#1f2733,#3b4656);color:#e8edf3;border:.8cqw solid #17171C;clip-path:polygon(0 0,100% 0,100% 92%,88% 100%,0 100%)}
+.tcard.silver{background:#D8DDE4}
+.tcard.silver .cin{background:#2B3442;color:#e8edf3;border:.8cqw solid #17171C;clip-path:polygon(0 0,100% 0,100% 92%,88% 100%,0 100%)}
 .tcard.silver .ccn{color:#fff;text-shadow:.5cqw .5cqw 0 #6b7a90}
 .tcard.silver .crank{color:#c9d3e0}
-.tcard.silver .cph{background:linear-gradient(135deg,#dfe5ec,#7d8a9c);border:.6cqw solid #fff;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.tcard.silver .cph{background:#A5B1C2;border:.6cqw solid #fff;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
 /* bronze: retro matte copper */
-.tcard.bronze{background:#a0522d;background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.4px);background-size:1.6cqw 1.6cqw}
+.tcard.bronze{background:#A0522D}
 .tcard.bronze .cin{background:#f5ead6;color:#5a2e14;border:.8cqw solid #17171C;border-radius:6cqw}
 .tcard.bronze .ccn{color:#7a3b18;font-style:italic}
 .tcard.bronze .crank{color:#a0522d}
-.tcard.bronze .cph{background:linear-gradient(180deg,#d08a5a,#8a4521);border:.6cqw solid #5a2e14;border-radius:50% 50% 3cqw 3cqw}
+.tcard.bronze .cph{background:#B36A3C;border:.6cqw solid #5a2e14;border-radius:50% 50% 3cqw 3cqw}
 .tcard.bronze .gl{background:#d08a5a}
 .tcard.lockd .cin{filter:grayscale(.2)}
 .lockc{margin:auto;display:flex;flex-direction:column;align-items:center;gap:2cqw;background:rgba(255,233,166,.92);border:.8cqw solid #17171C;border-radius:4cqw;padding:5cqw 7cqw;color:#17171C;z-index:3}
 .tbseg button{font-size:11px;padding:3px 9px}
 .ih{flex-wrap:wrap}
+
+/* ---------- 390px mobile zero-overflow ---------- */
+.phone,.web,.tv,.logic{max-width:100%}
+.row>div{min-width:0;max-width:100%}
+.tgal{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+.tgal.cards{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+@media(max-width:600px){
+  .topin{padding:10px 14px}
+  header{padding:20px 14px 4px}
+  header h1{font-size:28px}
+  main{padding:16px 14px 80px;gap:46px}
+  .pt{font-size:60px}
+  .dbl .pt{font-size:48px}
+  .dev.land{min-height:230px}
+  .fb{width:44px;height:40px;font-size:9px}.fb i{font-size:14px}
+  .phone{width:min(310px,calc(100vw - 28px));height:580px}
+  .cname{font-size:26px}
+  .csub{white-space:normal}
+  .logic{display:block;overflow-x:auto}
+}
+
+/* ---------- full-screen interactive umpire app (#umpapp) ---------- */
+.ump-shell{display:none;min-height:100vh;background:var(--bg);padding:12px 12px 84px}
+.ump-shell.on{display:flex;flex-direction:column;align-items:center}
+body.ump-mode .top,body.ump-mode header,body.ump-mode main{display:none}
+.ump-frame{width:min(430px,100%);min-height:660px;border:4px solid var(--bd);border-radius:32px;background:var(--card);box-shadow:8px 8px 0 var(--sh);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.ump-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#17171C;color:#fff;border-bottom:3px solid #17171C;flex-wrap:wrap}
+.ump-bar .ubadge{border:2px solid #fff;border-radius:999px;padding:2px 9px;font:800 11px "DM Sans";white-space:nowrap}
+.ump-bar .ubadge.off{background:#FF8A5B;color:#17171C;border-color:#17171C}
+.ump-bar .ubadge.ok{background:#AEEDCF;color:#17171C;border-color:#17171C}
+.ump-bar .ubadge.tm{background:var(--sun);color:#17171C;border-color:#17171C}
+.ump-bar .uexit{margin-left:auto;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:2px 10px;font:800 11px "DM Sans";cursor:pointer;white-space:nowrap}
+.ump-body{flex:1;display:flex;flex-direction:column;padding:16px 14px;gap:12px;min-height:0}
+.pin-dots{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.pin-dots i{width:46px;height:54px;border:3px solid var(--bd);border-radius:14px;background:var(--chip);display:flex;align-items:center;justify-content:center;font:800 24px "Bricolage Grotesque";font-style:normal}
+.pin-dots i.on{background:var(--sun);color:#17171C}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pin-pad button{border:3px solid var(--bd);border-radius:14px;background:var(--chip);color:var(--ink);font:800 20px "Bricolage Grotesque";padding:12px 0;cursor:pointer;box-shadow:3px 3px 0 var(--sh)}
+.pin-pad button:active{transform:translate(1px,1px)}
+.pin-chips{display:flex;flex-direction:column;gap:7px}
+.pin-chip{display:flex;align-items:center;gap:8px;border:2px solid var(--bd);border-radius:14px;padding:8px 11px;background:var(--bg);color:var(--ink);font:700 13px "DM Sans";cursor:pointer;text-align:left}
+.pin-chip b{font:800 14px "Bricolage Grotesque";background:var(--sun);color:#17171C;border:2px solid #17171C;border-radius:8px;padding:2px 7px;white-space:nowrap}
+.ump-card{border:3px solid var(--bd);border-radius:20px;padding:14px;background:var(--chip);display:flex;flex-direction:column;gap:10px}
+.ump-btn{width:100%;border:3px solid #17171C;border-radius:16px;padding:12px 14px;font:800 15px "DM Sans";background:var(--sun);color:#17171C;box-shadow:4px 4px 0 #17171C;cursor:pointer;text-align:center}
+.ump-btn.o{background:var(--card);color:var(--ink);border-color:var(--bd)}
+.ump-btn.red{background:#FF8A5B;color:#17171C}
+.ump-scr-wrap{flex:1;display:flex;flex-direction:column;gap:10px}
+.ump-scr-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ump-dev{flex:1;min-height:380px;border:4px solid var(--bd);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:5px 5px 0 var(--sh);user-select:none}
+.ump-dev .sd{padding:14px 12px;gap:6px}
+.ump-dev .pt{font-size:66px}
+.ump-dev .dock{position:static;transform:none;flex-direction:row;justify-content:center;gap:8px;padding:8px;background:var(--card);border-top:3px solid var(--bd);border-bottom:3px solid var(--bd)}
+.ump-takeover{position:absolute;inset:0;background:rgba(23,23,28,.93);color:#fff;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:10px}
+.ump-modal{position:absolute;inset:0;background:rgba(23,23,28,.76);z-index:12;display:flex;align-items:center;justify-content:center;padding:14px}
+.ump-mbox{width:100%;max-height:92%;overflow:auto;background:var(--card);color:var(--ink);border:3px solid #17171C;border-radius:20px;padding:14px;box-shadow:6px 6px 0 #17171C;display:flex;flex-direction:column;gap:10px}
+.stop-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stop-b{border:2px solid var(--bd);border-radius:12px;background:var(--chip);color:var(--ink);padding:8px 8px;font:700 12px "DM Sans";cursor:pointer;display:flex;align-items:center;gap:6px;text-align:left}
+.stop-b.on{background:var(--sun);color:#17171C;border-color:#17171C}
+
+/* ---------- floating tweaks pill & panel ---------- */
+.tw-pill{position:fixed;right:16px;bottom:16px;z-index:900;display:inline-flex;align-items:center;gap:8px;border:3px solid #17171C;background:#17171C;color:#fff;border-radius:999px;font:800 13px "DM Sans",sans-serif;padding:9px 15px;box-shadow:4px 4px 0 var(--sun);cursor:pointer;white-space:nowrap}
+.tw-pill.on{background:var(--sun);color:#17171C;box-shadow:4px 4px 0 #17171C}
+.tw-panel{position:fixed;right:16px;bottom:68px;z-index:900;width:min(380px,calc(100vw - 32px));max-height:min(76vh,560px);overflow:auto;background:var(--card);color:var(--ink);border:3px solid #17171C;border-radius:22px;padding:14px 16px;box-shadow:6px 6px 0 #17171C;display:none;flex-direction:column;gap:12px}
+.tw-panel.on{display:flex}
+.tw-hd{display:flex;align-items:center;gap:8px;border-bottom:2px dashed var(--line);padding-bottom:8px}
+.tw-hd b{font:800 16px "Bricolage Grotesque";white-space:nowrap}
+.tw-x{margin-left:auto;border:2px solid var(--bd);background:var(--chip);color:var(--ink);border-radius:999px;width:28px;height:28px;font:800 14px "DM Sans";cursor:pointer}
+.tw-sec{display:flex;flex-direction:column;gap:6px}
+.tw-lbl{font-size:11px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.1em}
+.tw-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tw-chip{border:2px solid var(--bd);background:var(--chip);color:var(--ink);border-radius:999px;font:800 12px "DM Sans";padding:5px 10px;cursor:pointer;white-space:nowrap}
+.tw-chip.on{background:var(--sun);color:#17171C;border-color:#17171C}
 </style>
 </head>
 <body>
 
 <div class="top"><div class="topin">
   <span class="logo disp">Tara <b>G!</b></span>
-  <nav><a href="#scorer">Scorer</a><a href="#logic">Pro logic</a><a href="#portal">Umpire portal</a><a href="#finish">Finish</a><a href="#tv">TV</a><a href="#live">Live link</a><a href="#club">Club page</a></nav>
+  <nav><a href="#umpapp" id="umpNavBtn" class="ump-nav">📱 Umpire App</a><a href="#scorer">Scorer</a><a href="#logic">Pro logic</a><a href="#portal">Umpire portal</a><a href="#finish">Finish</a><a href="#tv">TV</a><a href="#live">Live link</a><a href="#club">Club page</a></nav>
   <span class="seg ml" id="themeSeg"><button data-v="light" class="on">☀️ Light</button><button data-v="dark">🌙 Dark</button></span>
 </div></div>
+
+<section class="ump-shell" id="umpapp" aria-label="Full-Screen Interactive Umpire App">
+  <div class="ump-frame" id="umpFrame"></div>
+</section>
 
 <header>
   <h1 class="disp">Scorer prototype — v8</h1>
@@ -605,7 +684,7 @@ section:not(.fmt-d) .only-d{display:none!important}
     <div>
       <div class="phone"><div class="finish" style="background:var(--red)">
         <div class="ln" style="font-size:12px;font-weight:700;opacity:.9">Shareable result card</div>
-        <div class="photo" style="width:100%;aspect-ratio:4/5;margin:10px 0;position:relative;border-color:#fff;background:repeating-linear-gradient(135deg,#3a3a48 0 10px,#2c2c38 10px 20px)">📸 match photo · auto-matched
+        <div class="photo" style="width:100%;aspect-ratio:4/5;margin:10px 0;position:relative;border-color:#fff;background:#32323E">📸 match photo · auto-matched
           <div style="position:absolute;left:10px;bottom:10px;right:10px;background:#FFF4E0;color:#17171C;border:3px solid #17171C;border-radius:16px;padding:8px;text-align:left">
             <div class="disp ln" style="font-size:22px"><span class="only-s">Migs def. Paolo</span><span class="only-d">Migs & Ana win</span></div>
             <div class="ln" style="font-weight:700">6–3 · R32 · Matchplay #07</div>
@@ -747,14 +826,14 @@ section:not(.fmt-d) .only-d{display:none!important}
           <div class="tapetop pop"><div class="tapet">TALE OF THE <em>TAPE</em></div><div class="ruler"></div><div class="presby">PRESENTED BY <span>MAIN SPONSOR</span></div></div>
           <div class="mgrid">
             <div class="fighter pop">
-              <div class="cut only-s"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="gff8a93" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="url(#gff8a93)" stroke="#fff" stroke-width="5"/><text x="100" y="215" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#fff" opacity=".7">PNG cutout</text></svg></div>
-              <div class="cut two only-d"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="gff8a93" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="url(#gff8a93)" stroke="#fff" stroke-width="5"/></svg><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="gffb3b9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3b9"/><stop offset="1" stop-color="#c22c3a"/></linearGradient></defs><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="url(#gffb3b9)" stroke="#fff" stroke-width="5"/><text x="100" y="215" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#fff" opacity=".7">PNG cutout</text></svg></div>
+              <div class="cut only-s"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="#9D78F5" stroke="#fff" stroke-width="5"/><text x="100" y="215" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#fff" opacity=".7">PNG cutout</text></svg></div>
+              <div class="cut two only-d"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="#9D78F5" stroke="#fff" stroke-width="5"/></svg><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="#F07582" stroke="#fff" stroke-width="5"/><text x="100" y="215" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#fff" opacity=".7">PNG cutout</text></svg></div>
               <div class="plate r"><span class="pn2"><span class="only-s">MIGS</span><span class="only-d">MIGS & ANA</span></span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#7C3AED" stroke="#17171C" stroke-width="6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/><text x="50" y="62" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="32" fill="#fff">SS</text></svg></div>
             </div>
             <div class="mtable pop2"><div class="mr"><span class="v l"><span class="only-s">Righty</span><span class="only-d">Righty · Lefty</span></span><span class="lb2">PLAYS</span><span class="v"><span class="only-s">Lefty</span><span class="only-d">Righty · Righty</span></span></div><div class="mr"><span class="v l"><span class="only-s">Baseline grinder</span><span class="only-d">Big serve · quick hands</span></span><span class="lb2">STYLE</span><span class="v"><span class="only-s">Serve & volley</span><span class="only-d">Patient · lob heavy</span></span></div><div class="mr"><span class="v l best"><span class="only-s">16</span><span class="only-d">6 together</span></span><span class="lb2">MATCHES</span><span class="v"><span class="only-s">15</span><span class="only-d">7 together</span></span></div><div class="mr"><span class="v l best"><span class="only-s">75%</span><span class="only-d">83%</span></span><span class="lb2">WIN RATE</span><span class="v"><span class="only-s">60%</span><span class="only-d">57%</span></span></div><div class="mr"><span class="v l best">68%</span><span class="lb2">1ST SERVE IN</span><span class="v">61%</span></div><div class="mr"><span class="v l best">2.1</span><span class="lb2">ACES / MATCH</span><span class="v">0.8</span></div><div class="mr"><span class="v l"><span class="only-s">💥 Backhand</span><span class="only-d">💥 Ana · volley</span></span><span class="lb2">WEAPON</span><span class="v"><span class="only-s">💥 Volley</span><span class="only-d">💥 Kat · lob</span></span></div><div class="mr"><span class="v l"><span class="only-s">😬 Forehand</span><span class="only-d">😬 Migs · return</span></span><span class="lb2">LEAK</span><span class="v"><span class="only-s">😬 Return</span><span class="only-d">😬 Paolo · volley</span></span></div><div class="mr"><span class="v l best">7 pts</span><span class="lb2">BEST RUN</span><span class="v">5 pts</span></div></div>
             <div class="fighter pop">
-              <div class="cut only-s"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="g8fb2ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67E8F9"/><stop offset="1" stop-color="#0891B2"/></linearGradient></defs><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="url(#g8fb2ff)" stroke="#fff" stroke-width="5"/><text x="100" y="215" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#fff" opacity=".7">PNG cutout</text></svg></div>
-              <div class="cut two only-d"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="g8fb2ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67E8F9"/><stop offset="1" stop-color="#0891B2"/></linearGradient></defs><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="url(#g8fb2ff)" stroke="#fff" stroke-width="5"/></svg><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="gb8ceff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8ceff"/><stop offset="1" stop-color="#2357c9"/></linearGradient></defs><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="url(#gb8ceff)" stroke="#fff" stroke-width="5"/><text x="100" y="215" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#fff" opacity=".7">PNG cutout</text></svg></div>
+              <div class="cut only-s"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="#22B8D6" stroke="#fff" stroke-width="5"/><text x="100" y="215" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#fff" opacity=".7">PNG cutout</text></svg></div>
+              <div class="cut two only-d"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="#22B8D6" stroke="#fff" stroke-width="5"/></svg><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet"><path d="M100 18c26 0 44 20 44 48s-18 52-44 52-44-24-44-52 18-48 44-48zM22 250c0-62 30-102 78-102s78 40 78 102z" fill="#5B8AF0" stroke="#fff" stroke-width="5"/><text x="100" y="215" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#fff" opacity=".7">PNG cutout</text></svg></div>
               <div class="plate b"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#0891B2" stroke="#17171C" stroke-width="6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/><text x="50" y="62" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="32" fill="#fff">NC</text></svg><span class="pn2"><span class="only-s">PAOLO</span><span class="only-d">PAOLO & KAT</span></span></div>
             </div>
           </div>
@@ -1216,6 +1295,341 @@ document.querySelectorAll('.seg[data-tbg],.seg[data-tsz],.seg[data-tsafe]').forE
   document.getElementById('nowBtn').addEventListener('click',()=>show(N));
   fmtListeners.push((seg,v)=>{if(seg.id==='liveFmt'){FMT=v;show(cur);}});
   show(N);
+})();
+
+/* ---------- Full-Screen Interactive Umpire App (#umpapp) + Floating Tweaks ---------- */
+(function(){
+  const shell=document.getElementById('umpapp'),frame=document.getElementById('umpFrame');
+  if(!shell||!frame)return;
+  const PINS={
+    '4821':{court:'Court 1 · Compete',sport:'tennis',fmt:'s',a:'Migs Santos',ai:'MG',b:'Paolo Reyes',bi:'PA',rule:'Race to 6 · TB at 5-5',ump:'Joy Santos',state:'live',ga:3,gb:2,pa:2,pb:1},
+    '8073':{court:'Court 3 · Rally',sport:'tennis',fmt:'s',a:'Tess Uy',ai:'TS',b:'Leo Bautista',bi:'LE',rule:'4 games · No-Ad · 12 min timed',ump:'Joy Santos',state:'called',ga:0,gb:0,pa:0,pb:0},
+    '3310':{court:'Pickle Court A',sport:'pb',fmt:'d',a:'Ana & Jeric',ai:'AN',b:'Kat & Bong',bi:'KC',rule:'To 11 · Rally scoring',ump:'Joy Santos',state:'called',ga:0,gb:0,pa:0,pb:0}
+  };
+  const STOP_REASONS=[
+    ['medical','🤕','Injury or medical'],
+    ['weather','🌧️','Weather'],
+    ['dq','🚫','Disqualified'],
+    ['retired','🏳️','Retired or gave up'],
+    ['time','⏰','Out of court time'],
+    ['venue','💡','Lights or venue issue'],
+    ['other','✏️','Something else']
+  ];
+  const U={
+    active:false,
+    pin:'',
+    curPin:'8073',
+    view:'pin', // pin | called | live | finished
+    mode:'pro',
+    timed:true,
+    secLeft:11*60+42,
+    offline:false,
+    outbox:0,
+    takeover:false,
+    stopModal:false,
+    stopWhy:'',
+    stopRes:'',
+    stopNote:'',
+    g:newGame('tennis','s'),
+    etag:null
+  };
+  function loadMatch(pin,targetView){
+    const info=PINS[pin]||PINS['8073'];
+    U.curPin=pin;
+    U.g=newGame(info.sport,info.fmt);
+    U.g.p=[[ {n:info.a,i:info.ai} ],[ {n:info.b,i:info.bi} ]];
+    if(info.fmt==='d'){
+      U.g.p=[[ {n:info.a.split(' & ')[0],i:info.ai},{n:info.a.split(' & ')[1]||'P2',i:'JR'} ],[ {n:info.b.split(' & ')[0],i:info.bi},{n:info.b.split(' & ')[1]||'P4',i:'BO'} ]];
+    }
+    U.g.gm=[info.ga,info.gb];
+    U.g.pts=[info.pa,info.pb];
+    U.g.at55=pin==='8073'?'stop':'tb';
+    U.view=targetView||(info.state==='live'?'live':'called');
+    U.takeover=false;U.stopModal=false;U.etag=null;
+  }
+  loadMatch('8073','pin');
+
+  setInterval(()=>{
+    if(U.active&&U.view==='live'&&U.timed&&!U.takeover&&U.secLeft>0){
+      U.secLeft--;
+      const el=document.getElementById('umpTimer');
+      if(el)el.textContent=`⏱ ${Math.floor(U.secLeft/60)}:${String(U.secLeft%60).padStart(2,'0')}`;
+    }
+  },1000);
+
+  function fmtT(s){return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+
+  function renderUmp(){
+    const info=PINS[U.curPin]||PINS['8073'];
+    const bar=`<div class="ump-bar">
+      <span class="disp" style="font-size:16px">⚖️ Tara G! Umpire</span>
+      ${U.offline?`<span class="ubadge off">📴 Offline · ${U.outbox} pts saved</span>`:`<span class="ubadge ok">● Synced</span>`}
+      ${U.timed&&U.view==='live'?`<span class="ubadge tm" id="umpTimer">⏱ ${fmtT(U.secLeft)}</span>`:''}
+      <button class="uexit" type="button" data-ump="exit">Exit App</button>
+    </div>`;
+
+    let body='';
+    if(U.view==='pin'){
+      const dots=[0,1,2,3].map(i=>`<i class="${U.pin[i]?'on':''}">${U.pin[i]||'•'}</i>`).join('');
+      const keys=['1','2','3','4','5','6','7','8','9','⌫','0','✓'];
+      body=`<div class="ump-body">
+        <div><span class="k">4-DIGIT COURT PIN</span><h2 class="disp" style="font-size:26px;margin-top:2px">Sign in to score</h2></div>
+        <div class="pin-dots">${dots}</div>
+        <div class="pin-pad">${keys.map(k=>`<button type="button" data-pin="${k}">${k}</button>`).join('')}</div>
+        <div class="k" style="margin-top:4px">1-TAP DEMO PINS</div>
+        <div class="pin-chips">
+          <button type="button" class="pin-chip" data-dpin="4821"><b>4821</b><span>Court 1 (Live) · Migs vs Paolo</span></button>
+          <button type="button" class="pin-chip" data-dpin="8073"><b>8073</b><span>Court 3 (Called) · Tess Uy vs Leo Bautista</span></button>
+          <button type="button" class="pin-chip" data-dpin="3310"><b>3310</b><span>Pickle Court A · Ana &amp; Jeric vs Kat &amp; Bong</span></button>
+        </div>
+      </div>`;
+    }else if(U.view==='called'){
+      body=`<div class="ump-body">
+        <div class="row" style="gap:8px;align-items:center"><span class="pill y">📣 COURT CALLED</span><span class="k ml">${info.court}</span></div>
+        <div class="ump-card">
+          <div class="k">${info.rule}</div>
+          <div class="vs" style="margin:6px 0">
+            <div class="p"><span class="av" style="width:54px;height:54px;font-size:18px;background:#E9DDFF">${info.ai}</span><span>${info.a}</span></div>
+            <div class="disp" style="font-size:24px">VS</div>
+            <div class="p"><span class="av" style="width:54px;height:54px;font-size:18px;background:#CFF5FB">${info.bi}</span><span>${info.b}</span></div>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:var(--soft);text-align:center">Starts automatically when you score the 1st point!</div>
+        </div>
+        <div class="ump-card" style="background:var(--card)">
+          <div class="k">CHECKLIST</div>
+          <div style="font-size:13px;font-weight:700">✓ Players on court · ✓ Server chosen · ✓ TV synced</div>
+        </div>
+        <button type="button" class="ump-btn" data-ump="start">Tap to open Scorer →</button>
+        <button type="button" class="ump-btn o" data-ump="logout">← Switch Court PIN</button>
+      </div>`;
+    }else if(U.view==='live'){
+      const g=U.g;
+      const side=t=>{
+        const ppl=g.p[t];
+        const pt=g.sport==='tennis'&&!g.tb?tl(g.pts[0],g.pts[1])[t]:g.pts[t];
+        const sub=g.sport==='tennis'?`Games ${g.gm[t]}${g.tb?' · TB':''}`:`${g.fmt==='d'?'Doubles':'Singles'}`;
+        return `<div class="sd ${t?'b':'r'}" data-uact="side" data-t="${t}"><div class="pn">${av(ppl[0],t,28)}<span class="nw">${t===0?info.a:info.b}</span>${g.st===t?ball(g.sport,16):''}</div>${g.st===t?`<div class="svc ${g.fault?'two':''}" style="font-size:11px">${serveSide(g)}</div>`:''}<div class="pt">${pt}</div><div class="gms">${sub}</div></div>`;
+      };
+      const f2=g.fault&&g.sport==='tennis';
+      const dock=`<div class="dock"><div class="fb" data-uact="undo"><i>↶</i>Undo</div><div class="fb" data-uact="ace"><i>⚡</i>Ace</div><div class="fb ${f2?'y':''}" data-uact="fault"><i>✖️</i>${f2?'2nd':'Fault'}</div><div class="fb" data-uact="swap"><i>⇄</i>Swap</div></div>`;
+      let over='';
+      if(g.step){
+        const s=g.step,e=g.log[g.log.length-1],t=s.team,o=1-t;
+        const head=`<div class="ovh" style="background:${TC[t]}"><b>${t===0?info.a:info.b}</b><span class="mv">${mv(e)}</span><span class="skip" data-uact="skip">Skip</span></div>`;
+        if(s.k==='how'){
+          over=`<div class="ov">${head}<div class="q"><span class="qt">How did it end?</span><span class="qs">2 / 3</span></div><div class="opts big"><div class="op" data-uact="pick" data-v="Winner"><span class="e">💥</span><span class="lb">Winner</span></div>${e.server===t?`<div class="op" data-uact="pick" data-v="Ace"><span class="e">⚡</span><span class="lb">Ace</span></div>`:''}<div class="op" data-uact="pick" data-v="Forced"><span class="e">😤</span><span class="lb">Forced error</span></div><div class="op" data-uact="pick" data-v="Unforced"><span class="e">😬</span><span class="lb">Unforced error</span></div></div></div>`;
+        }else if(s.k==='win'||s.k==='forced'){
+          over=`<div class="ov">${head}<div class="q"><span class="qt">${s.k==='win'?'💥 Which shot?':'😤 Which shot forced it?'}</span><span class="qs">3 / 3</span></div><div class="opts">${shotList(g,s.k,t,0,e).map(x=>`<div class="op" data-uact="pick" data-v="${x}" data-p="0"><span class="e">${ICON[x]||''}</span><span class="lb">${x}</span></div>`).join('')}</div></div>`;
+        }else if(s.k==='ue'){
+          over=`<div class="ov">${head}<div class="q"><span class="qt">😬 Which shot missed?</span><span class="qs">3 / 3</span></div><div class="opts">${shotList(g,'ue',o,0,e).map(x=>`<div class="op" data-uact="pick" data-v="${x}" data-p="0"><span class="e">${ICON[x]||''}</span><span class="lb">${x}</span></div>`).join('')}</div></div>`;
+        }
+      }else if(U.etag!=null&&U.mode==='easy'){
+        over=`<div class="etag">Tag it? <span class="ch" data-uact="etag" data-v="W">💥 Winner</span><span class="ch" data-uact="etag" data-v="E">😬 Error</span></div>`;
+      }
+      const order=g.swap?[1,0]:[0,1];
+      body=`<div class="ump-body">
+        <div class="ump-scr-top">
+          <span class="pill y">${info.court}</span>
+          <span class="seg" style="margin-left:auto"><button type="button" class="${U.mode==='easy'?'on':''}" data-umode="easy">Easy</button><button type="button" class="${U.mode==='pro'?'on':''}" data-umode="pro">Pro</button></span>
+        </div>
+        <div class="ump-scr-top">
+          <button type="button" class="rst" style="margin-left:0" data-ump="tog-offline">${U.offline?'📡 Go Online':'📴 Simulate Offline'}</button>
+          <button type="button" class="rst" style="margin-left:0" data-ump="tog-timed">${U.timed?'⏱ Timed: ON':'⏱ Timed: OFF'}</button>
+          <button type="button" class="rst" style="margin-left:auto" data-ump="tog-takeover">👑 Host Takeover</button>
+        </div>
+        <div class="ump-dev">${side(order[0])+dock+side(order[1])+over}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button type="button" class="ump-btn o" data-ump="open-stop">⏹ Stop Early</button>
+          <button type="button" class="ump-btn" data-ump="finish">✓ Finish Match</button>
+        </div>
+      </div>`;
+    }else if(U.view==='finished'){
+      const g=U.g;
+      const sc=g.sport==='tennis'?`${g.gm[0]} – ${g.gm[1]}`:`${g.pts[0]} – ${g.pts[1]}`;
+      body=`<div class="ump-body" style="justify-content:center;text-align:center">
+        <span class="pill y" style="align-self:center">FINAL · LOCKED TO CMS</span>
+        <div class="disp" style="font-size:32px;margin-top:6px">✓ Confirm &amp; Lock</div>
+        <div class="ump-card">
+          <div class="k">${info.court} · ${info.rule}</div>
+          <div class="disp" style="font-size:20px">${info.a} vs ${info.b}</div>
+          <div class="disp" style="font-size:50px;line-height:1">${sc}</div>
+          <div style="font-size:12px;font-weight:700;color:var(--soft)">${U.offline?'Saved in local outbox · will sync automatically':'Synced to Live Control, Website & Courtside TV'}</div>
+        </div>
+        <button type="button" class="ump-btn" data-ump="lock">✓ Confirm &amp; Next Court →</button>
+        <button type="button" class="ump-btn o" data-ump="back-live">↶ Oops, keep scoring</button>
+      </div>`;
+    }
+
+    let overlay='';
+    if(U.takeover&&U.view==='live'){
+      overlay=`<div class="ump-takeover">
+        <span style="font-size:44px">👑</span>
+        <div class="disp" style="font-size:26px">Host is scoring · stand by</div>
+        <p style="font-size:13px;opacity:.85;max-width:290px;margin:0">Leo (Host) took over ${info.court} from Live Control. Your points are synced. Wait for hand-back.</p>
+        <button type="button" class="ump-btn" style="width:auto;padding:10px 18px" data-ump="tog-takeover">Hand back to Umpire →</button>
+      </div>`;
+    }
+    if(U.stopModal&&U.view==='live'){
+      overlay=`<div class="ump-modal"><div class="ump-mbox">
+        <div class="disp" style="font-size:20px">⏹ Stop match early?</div>
+        <div style="font-size:12px;font-weight:700;color:var(--soft)">Pick one of the 7 CMS reasons so ratings and brackets stay fair:</div>
+        <div class="stop-grid">${STOP_REASONS.map(r=>`<button type="button" class="stop-b ${U.stopWhy===r[0]?'on':''}" data-swhy="${r[0]}"><span>${r[1]}</span><span>${r[2]}</span></button>`).join('')}</div>
+        ${U.stopWhy?`<div style="display:flex;gap:6px;flex-wrap:wrap">${(U.stopWhy==='dq'||U.stopWhy==='medical'||U.stopWhy==='retired'?[['a',info.a+' stopped'],['b',info.b+' stopped']]:[['void','No result (void)'],['score','Keep current score']]).map(x=>`<button type="button" class="tw-chip ${U.stopRes===x[0]?'on':''}" data-sres="${x[0]}">${x[1]}</button>`).join('')}</div>`:''}
+        <input id="umpStopNote" value="${U.stopNote.replace(/"/g,'')}" placeholder="Optional note (required for DQ / Other)" style="border:2px solid var(--bd);border-radius:10px;padding:8px 10px;font:600 13px 'DM Sans'">
+        <div style="display:flex;gap:8px">
+          <button type="button" class="ump-btn o" data-ump="close-stop">Keep playing</button>
+          <button type="button" class="ump-btn red" data-ump="confirm-stop" ${U.stopWhy?'':'disabled'}>Stop &amp; Lock</button>
+        </div>
+      </div></div>`;
+    }
+    frame.innerHTML=bar+body+overlay;
+    renderTw();
+  }
+
+  frame.addEventListener('click',e=>{
+    const pinB=e.target.closest('[data-pin]');
+    if(pinB){
+      const k=pinB.dataset.pin;
+      if(k==='⌫'){U.pin=U.pin.slice(0,-1);renderUmp();return;}
+      if(k==='✓'){if(PINS[U.pin]){loadMatch(U.pin);}else{loadMatch('8073');}renderUmp();return;}
+      if(U.pin.length<4){U.pin+=k;if(U.pin.length===4){setTimeout(()=>{loadMatch(PINS[U.pin]?U.pin:'8073');renderUmp();},180);}else renderUmp();}
+      return;
+    }
+    const dpin=e.target.closest('[data-dpin]');
+    if(dpin){U.pin=dpin.dataset.dpin;loadMatch(U.pin);renderUmp();return;}
+    const mB=e.target.closest('[data-umode]');
+    if(mB){U.mode=mB.dataset.umode;if(U.mode==='easy')U.g.step=null;renderUmp();return;}
+    const uAct=e.target.closest('[data-uact]');
+    if(uAct){
+      const g=U.g,a=uAct.dataset.uact,last=[...g.log].reverse().find(x=>x.team!=null);
+      if(a==='undo'){undo(g);U.etag=null;if(U.offline&&U.outbox>0)U.outbox--;}
+      else if(a==='swap'){g.swap=!g.swap;}
+      else if(a==='side'){
+        const t=+uAct.dataset.t;award(g,t,{player:0});
+        if(U.offline)U.outbox++;
+        if(U.mode==='pro')g.step={k:'how',team:t,p:0};else U.etag=g.log.length;
+      }else if(a==='ace'){U.etag=null;g.step=null;award(g,g.st,{how:'Ace',player:0,shot:'Serve'});if(U.offline)U.outbox++;}
+      else if(a==='fault'){U.etag=null;g.step=null;const by=g.st;if(g.sport==='tennis'&&!g.fault){g.hist.push(snap(g));g.fault=true;g.log.push({ev:'fault1',by,byP:0,ctx:ctxText(g)});}else{award(g,1-by,{how:'Fault',by,byP:0});if(U.offline)U.outbox++;}}
+      else if(a==='skip'){g.step=null;}
+      else if(a==='etag'&&last){last.how=uAct.dataset.v==='W'?'Winner':'Error';U.etag=null;}
+      else if(a==='pick'&&g.step&&last){
+        const s=g.step,v=uAct.dataset.v;
+        if(s.k==='how'){if(v==='Ace'){last.how='Ace';g.step=null;}else if(v==='Winner')g.step={...s,k:'win'};else if(v==='Forced')g.step={...s,k:'forced'};else g.step={...s,k:'ue'};}
+        else{last.shot=v;g.step=null;}
+      }
+      if(g.done&&!g.step)U.view='finished';
+      renderUmp();return;
+    }
+    const sw=e.target.closest('[data-swhy]');if(sw){U.stopWhy=sw.dataset.swhy;U.stopRes='';renderUmp();return;}
+    const sr=e.target.closest('[data-sres]');if(sr){U.stopRes=sr.dataset.sres;renderUmp();return;}
+    const ua=e.target.closest('[data-ump]');
+    if(ua){
+      const act=ua.dataset.ump;
+      if(act==='exit'){setUmpMode(false);return;}
+      if(act==='start'){U.view='live';renderUmp();return;}
+      if(act==='logout'){U.pin='';U.view='pin';renderUmp();return;}
+      if(act==='tog-offline'){U.offline=!U.offline;if(U.offline&&U.outbox===0)U.outbox=2;if(!U.offline)U.outbox=0;renderUmp();return;}
+      if(act==='tog-timed'){U.timed=!U.timed;renderUmp();return;}
+      if(act==='tog-takeover'){U.takeover=!U.takeover;renderUmp();return;}
+      if(act==='open-stop'){U.stopModal=true;renderUmp();return;}
+      if(act==='close-stop'){U.stopModal=false;renderUmp();return;}
+      if(act==='confirm-stop'){const n=document.getElementById('umpStopNote');U.stopNote=n?n.value:'';U.stopModal=false;U.view='finished';renderUmp();return;}
+      if(act==='finish'){U.view='finished';renderUmp();return;}
+      if(act==='back-live'){U.g.done=null;U.view='live';renderUmp();return;}
+      if(act==='lock'){loadMatch('8073','called');renderUmp();return;}
+    }
+  });
+
+  function setUmpMode(on){
+    U.active=!!on;
+    document.body.classList.toggle('ump-mode',U.active);
+    shell.classList.toggle('on',U.active);
+    const navB=document.getElementById('umpNavBtn');
+    if(navB)navB.textContent=U.active?'← Spec Sections':'📱 Umpire App';
+    if(U.active)renderUmp();else renderTw();
+  }
+  window.setUmpMode=setUmpMode;
+
+  document.getElementById('umpNavBtn').addEventListener('click',e=>{
+    e.preventDefault();
+    setUmpMode(!U.active);
+  });
+
+  /* Floating Tweaks Pill & Panel */
+  document.body.insertAdjacentHTML('beforeend',`
+    <button class="tw-pill" id="twPill" type="button" aria-expanded="false">🎛️ Tweaks</button>
+    <aside class="tw-panel" id="twPanel" role="dialog" aria-label="Scorer & Umpire Tweaks">
+      <div class="tw-hd"><span>🎛️</span><b>Tweaks</b><span class="pill y" id="twModeTag">Spec View</span><button class="tw-x" id="twClose" type="button">✕</button></div>
+      <div id="twBody"></div>
+    </aside>
+  `);
+  const twPill=document.getElementById('twPill'),twPanel=document.getElementById('twPanel'),twBody=document.getElementById('twBody'),twTag=document.getElementById('twModeTag');
+  const STATES=[
+    ['pin','1 · PIN Login'],
+    ['called','2 · Court Called'],
+    ['live','3 · Live Scoring'],
+    ['offline','4 · Offline Outbox (2 pts)'],
+    ['takeover','5 · Host Takeover'],
+    ['finished','6 · Match Finished']
+  ];
+  function curStateKey(){
+    if(U.view==='pin')return 'pin';
+    if(U.view==='called')return 'called';
+    if(U.view==='finished')return 'finished';
+    if(U.takeover)return 'takeover';
+    if(U.offline)return 'offline';
+    return 'live';
+  }
+  function renderTw(){
+    twTag.textContent=U.active?'📱 Umpire App':'📋 Spec View';
+    const sk=curStateKey();
+    twBody.innerHTML=`
+      <div class="tw-sec">
+        <span class="tw-lbl">📱 App Mode</span>
+        <div class="tw-chips">
+          <button type="button" class="tw-chip ${U.active?'on':''}" data-tw-mode="ump">📱 Full-Screen Umpire App</button>
+          <button type="button" class="tw-chip ${!U.active?'on':''}" data-tw-mode="spec">📋 Spec &amp; TV Prototypes</button>
+        </div>
+      </div>
+      <div class="tw-sec">
+        <span class="tw-lbl">🎬 Jump to Umpire State</span>
+        <div class="tw-chips">
+          ${STATES.map(s=>`<button type="button" class="tw-chip ${U.active&&sk===s[0]?'on':''}" data-tw-ust="${s[0]}">${s[1]}</button>`).join('')}
+        </div>
+      </div>
+      <div class="tw-sec">
+        <span class="tw-lbl">⚙️ Scoring Options</span>
+        <div class="tw-chips">
+          <button type="button" class="tw-chip ${U.mode==='easy'?'on':''}" data-tw-um="easy">Easy Mode</button>
+          <button type="button" class="tw-chip ${U.mode==='pro'?'on':''}" data-tw-um="pro">Pro Mode</button>
+          <button type="button" class="tw-chip ${U.timed?'on':''}" data-tw-ut="1">⏱ Timed Countdown</button>
+          <button type="button" class="tw-chip ${document.body.classList.contains('dark')?'on':''}" data-tw-dk="1">🌙 Dark Mode</button>
+        </div>
+      </div>
+    `;
+  }
+  twPill.onclick=()=>{const on=!twPanel.classList.contains('on');twPanel.classList.toggle('on',on);twPill.classList.toggle('on',on);twPill.setAttribute('aria-expanded',String(on));if(on)renderTw();};
+  document.getElementById('twClose').onclick=()=>{twPanel.classList.remove('on');twPill.classList.remove('on');};
+  twBody.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.twMode){setUmpMode(b.dataset.twMode==='ump');return;}
+    if(b.dataset.twUst){
+      const s=b.dataset.twUst;
+      if(s==='pin'){U.pin='';U.view='pin';U.offline=false;U.takeover=false;U.outbox=0;}
+      else if(s==='called'){loadMatch('8073','called');U.offline=false;U.outbox=0;}
+      else if(s==='live'){loadMatch('4821','live');U.offline=false;U.outbox=0;}
+      else if(s==='offline'){loadMatch('4821','live');U.offline=true;U.outbox=2;}
+      else if(s==='takeover'){loadMatch('4821','live');U.takeover=true;U.offline=false;U.outbox=0;}
+      else if(s==='finished'){loadMatch('4821','finished');U.g.gm=[6,4];U.offline=false;U.outbox=0;}
+      setUmpMode(true);return;
+    }
+    if(b.dataset.twUm){U.mode=b.dataset.twUm;if(U.active)renderUmp();else renderTw();return;}
+    if(b.dataset.twUt){U.timed=!U.timed;if(U.active)renderUmp();else renderTw();return;}
+    if(b.dataset.twDk){const dk=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dk);document.querySelectorAll('#themeSeg button').forEach(x=>x.classList.toggle('on',(x.dataset.v==='dark')===dk));renderTw();}
+  });
+  if(location.hash==='#umpapp')setUmpMode(true);
+  window.addEventListener('hashchange',()=>{if(location.hash==='#umpapp')setUmpMode(true);else if(U.active&&location.hash)setUmpMode(false);});
+  renderTw();
 })();
 </script>
 </body>
