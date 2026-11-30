@@ -2659,19 +2659,22 @@ body.dark .cv-kpi.mint small,body.dark .cv-kpi.gold small,body.dark .cv-kpi.lav 
 .mvid .tl .cv-clip{position:absolute;top:2px;height:26px;background:var(--lime);opacity:.45;border-left:2px solid var(--lime);border-right:2px solid var(--lime);border-radius:4px;pointer-events:none;transition:left .2s ease,width .2s ease}
 
 /* Upgraded point review rows */
-.pt2.cv-pt{grid-template-columns:28px 72px 132px minmax(100px,1fr) 124px 112px 118px;gap:6px}
+.pt2.cv-pt{grid-template-columns:24px 66px 116px minmax(88px,1fr) 114px 104px auto;gap:6px}
+.pt2.cv-pt select{min-width:0;width:100%}
 .cv-clipbtn{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:3px 6px;font:700 11px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .cv-clipbtn:hover{border-color:var(--bd);background:var(--lime);color:#15151A}
 .cv-draft-sel{border-color:var(--bd)!important;background:#FFF7D6!important;color:#15151A!important}
 .cv-low-sel{border-color:var(--red)!important;background:#FFE4E0!important;color:#15151A!important}
-.cv-cf{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;border:2px solid var(--bd);font:800 11px "DM Sans",sans-serif;white-space:nowrap;color:#15151A}
+.cv-ed-sel{border-color:var(--bd)!important;background:#EFE7FF!important;color:#15151A!important}
+.cv-cf{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:46px;padding:3px 8px;border-radius:999px;border:2px solid var(--bd);font:800 11px "DM Sans",sans-serif;line-height:1.2;white-space:nowrap;flex-shrink:0;color:#15151A}
 .cv-cf.hi{background:var(--mint)}
 .cv-cf.md{background:var(--gold)}
 .cv-cf.lo{background:var(--clay);color:#15151A}
+.cv-cf.ed-draft{background:var(--lav);color:#15151A}
 .cv-cf.ok{background:var(--lime)}
 .cv-okbtn{width:26px;height:26px;border-radius:8px;border:2px solid var(--bd);background:var(--lime);color:#15151A;font-weight:900;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
 .cv-okbtn:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--bd)}
-.cv-row-acts{display:flex;align-items:center;gap:4px;justify-content:flex-end}
+.cv-row-acts{display:flex;align-items:center;gap:5px;justify-content:flex-end;flex-shrink:0;white-space:nowrap}
 .cv-why{grid-column:1/-1;font-size:11px;font-weight:600;color:var(--soft);padding:2px 0 0 34px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
 /* Sidebar CV pipeline card */
@@ -2707,7 +2710,7 @@ body.dark .cv-kpi.mint small,body.dark .cv-kpi.gold small,body.dark .cv-kpi.lav 
 
 /* Responsive */
 @media (max-width:1180px){
- .pt2.cv-pt{grid-template-columns:28px 66px 116px minmax(90px,1fr) 110px 104px auto}
+ .pt2.cv-pt{grid-template-columns:24px 62px 108px minmax(76px,1fr) 104px 96px auto}
 }
 @media (max-width:960px){
  .cv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3267,7 +3270,11 @@ const SFX=(()=>{let ac=null,on=1;try{on=localStorage.getItem('tg_snd')!=='0'?1:0
   whoosh:()=>{noise(.32,700,.6,.18);noise(.22,1800,.8,.08,.06);},lamp:()=>{noise(.025,5200,3,.22);tone(95,.12,'sine',.07,55);},
   step:()=>{tone(880,.04,'triangle',.035);tone(1320,.06,'triangle',.035,null,.045);},bounce:()=>{noise(.02,1600,2,.45);tone(190,.07,'sine',.12,90);},
   hit:()=>{noise(.03,1100,1.5,.5);tone(150,.08,'sine',.13,70);},dink:()=>{tone(1150,.035,'triangle',.06,900);noise(.015,3800,4,.25);},pbounce:()=>{tone(620,.03,'triangle',.05,480);noise(.012,2600,3,.2);},
-  ready:()=>{tone(523,.4,'triangle',.04);tone(659,.4,'triangle',.04,null,.06);tone(784,.5,'triangle',.045,null,.12);tone(1047,.6,'sine',.03,null,.2);}};
+  ready:()=>{tone(523,.4,'triangle',.04);tone(659,.4,'triangle',.04,null,.06);tone(784,.5,'triangle',.045,null,.12);tone(1047,.6,'sine',.03,null,.2);},
+  /* v52 CV Shot Assist processing sounds */
+  cvStart:()=>{noise(.14,1400,1.2,.08);tone(440,.12,'sine',.035,660,.02);},
+  cvPulse:()=>{tone(740,.06,'sine',.028,920);tone(1110,.05,'triangle',.018,null,.055);},
+  cvDone:()=>{tone(587,.18,'triangle',.04);tone(740,.2,'triangle',.04,null,.07);tone(880,.24,'triangle',.045,null,.14);tone(1175,.38,'sine',.035,null,.21);}};
  return {play:k=>{try{P[k]&&P[k]();}catch(_){}},get on(){return on},set:v=>{on=v?1:0;try{localStorage.setItem('tg_snd',on?'1':'0');}catch(_){}}};})();
 (()=>{const b=$('#sndBtn');const sync=()=>{b.textContent=SFX.on?'🔊':'🔇';b.setAttribute('aria-label',SFX.on?'Sounds on · click to mute':'Sounds off · click to turn on');b.dataset.tip=b.getAttribute('aria-label');};sync();
  b.onclick=e=>{e.stopPropagation();SFX.set(!SFX.on);sync();if(SFX.on)SFX.play('ok');};
@@ -10160,7 +10167,7 @@ function cvStartScan(m,silent){
  if(cvScanTimers[m.id]){clearInterval(cvScanTimers[m.id]);delete cvScanTimers[m.id];}
  m.cv.st='scanning';m.cv.pct=8;m.cv.step=0;
  log('CV Assist','Started video scan',`${m.id} · ${m.pts.length} timestamp clips`);
- if(!silent&&typeof SFX!=='undefined')SFX.play('pop');
+ if(!silent&&typeof SFX!=='undefined')SFX.play('cvStart');
  render(true);
  const ticks=[
   {pct:28,step:0},
@@ -10177,14 +10184,15 @@ function cvStartScan(m,silent){
    cvBuildDrafts(m);
    const st=cvStats(m);
    log('CV Assist','Scan finished',`${m.id} · ${st.hi} high (90%+), ${st.check} need check`);
-   if(typeof SFX!=='undefined')SFX.play('ok');
+   if(typeof SFX!=='undefined')SFX.play('cvDone');
    if(!silent)toast(`CV scan done · ${st.hi} high confidence, ${st.check} to check`);
    render(true);
    return;
   }
   m.cv.pct=t.pct;m.cv.step=t.step;
+  if(!silent&&typeof SFX!=='undefined')SFX.play('cvPulse');
   if(curHash()==='#/match-'+m.id||curHash()==='#/drop')render(true);
- },420);
+ },480);
 }
 
 function cvAcceptOne(m,idx){
@@ -10192,19 +10200,22 @@ function cvAcceptOne(m,idx){
  if(!p||!p.cv)return;
  p.how=p.cv.how;
  p.shot=p.cv.shot;
- p.cv.st='accepted';
+ const wasDirty=!!p.cv.dirty;
+ p.cv.st=wasDirty?'edited':'accepted';
+ p.cv.dirty=false;
+ if(wasDirty)p.ed=1;
  const st=cvStats(m);
  if(st.drafts===0)m.cv.st='verified';
- log('CV Assist','Accepted shot draft',`${m.id} · point ${idx+1} · ${p.shot} (${p.how}) · ${p.cv.conf}%`);
- if(typeof SFX!=='undefined')SFX.play('pop');
- toast(`Point ${idx+1} verified · ${p.shot} ${p.how.toLowerCase()}`);
+ log('CV Assist',wasDirty?'Confirmed edited shot':'Accepted shot draft',`${m.id} · point ${idx+1} · ${p.shot} (${p.how}) · ${p.cv.conf}%`);
+ if(typeof SFX!=='undefined')SFX.play('ok');
+ toast(`Point ${idx+1} confirmed · ${p.shot} ${p.how.toLowerCase()}`);
  render(true);
 }
 
 function cvAcceptHigh(m){
  let count=0;
  m.pts.forEach(p=>{
-  if(p.cv&&p.cv.st==='draft'&&p.cv.conf>=90){
+  if(p.cv&&p.cv.st==='draft'&&p.cv.conf>=90&&!p.cv.dirty){
    p.how=p.cv.how;
    p.shot=p.cv.shot;
    p.cv.st='accepted';
@@ -10215,10 +10226,40 @@ function cvAcceptHigh(m){
  const st=cvStats(m);
  if(st.drafts===0)m.cv.st='verified';
  log('CV Assist','Accepted all 90%+ shots',`${m.id} · ${count} points verified`);
- if(typeof SFX!=='undefined')SFX.play('ok');
+ if(typeof SFX!=='undefined')SFX.play('cvDone');
  toast(`Accepted ${count} high-confidence shots · ${st.check} left to check`);
  if(st.check>0)mFilt='cvcheck';
  render(true);
+}
+
+function cvConfirmAll(m){
+ const st=cvStats(m);
+ if(!st.drafts)return toast('All shots are already confirmed');
+ const lowUnedited=m.pts.filter(p=>p.cv&&p.cv.st==='draft'&&p.cv.conf<85&&!p.cv.dirty).length;
+ const editedCount=m.pts.filter(p=>p.cv&&p.cv.st==='draft'&&p.cv.dirty).length;
+ const msg=lowUnedited
+  ?`<b>${lowUnedited} low-confidence (&lt;85%)</b> point${lowUnedited===1?' has':'s have'} not been edited yet.${editedCount?` (${editedCount} edited by you.)`:''} Confirm all ${st.drafts} remaining drafts anyway?`
+  :`Confirm and lock all <b>${st.drafts} remaining shot${st.drafts===1?'':'s'}</b>${editedCount?` (including ${editedCount} you edited)`:''} to this match? You can still edit any point later.`;
+ ask(`Confirm all ${st.drafts} shots?`,msg,'Confirm all',()=>{
+  let count=0;
+  m.pts.forEach(p=>{
+   if(p.cv&&p.cv.st==='draft'){
+    p.how=p.cv.how;
+    p.shot=p.cv.shot;
+    const wasDirty=!!p.cv.dirty;
+    p.cv.st=wasDirty?'edited':'accepted';
+    p.cv.dirty=false;
+    if(wasDirty)p.ed=1;
+    count++;
+   }
+  });
+  m.cv.st='verified';
+  mFilt='all';
+  log('CV Assist','Confirmed all remaining shots',`${m.id} · ${count} points verified`);
+  if(typeof SFX!=='undefined')SFX.play('cvDone');
+  toast(`Confirmed all ${count} shots · match fully tagged`);
+  render(true);
+ });
 }
 
 function cvClearDrafts(m,targetSt){
@@ -10313,7 +10354,7 @@ function cvRenderPanel(m){
  }else if(m.cv.st==='scanning'){
   acts=`<button type="button" class="btn s o nw" disabled>⏳ Cutting &amp; scanning…</button>`;
  }else if(m.cv.st==='done'&&st.drafts){
-  acts=`${st.hi?`<button type="button" class="btn s nw" id="cvAccAll" data-tip="Accept all ${st.hi} high-confidence (90%+) shot suggestions">✓ Accept all 90%+ (${st.hi})</button>`:''}<button type="button" class="btn s o nw" id="cvRescan" data-tip="Re-run CV scan on this video">↻ Rescan</button>`;
+  acts=`${st.hi?`<button type="button" class="btn s o nw" id="cvAccAll" data-tip="Accept all ${st.hi} high-confidence (90%+) shot suggestions">✓ Accept 90%+ (${st.hi})</button>`:''}<button type="button" class="btn s nw" id="cvConfAll" data-tip="Confirm and lock all ${st.drafts} remaining drafts">✓ Confirm all (${st.drafts})</button><button type="button" class="btn s o nw" id="cvRescan" data-tip="Re-run CV scan on this video">↻ Rescan</button>`;
  }else{
   acts=`<button type="button" class="btn s o nw" id="cvRescan" data-tip="Re-run CV scan on this video">↻ Rescan</button>`;
  }
@@ -10407,10 +10448,12 @@ matchPage=function(id){
   const cStart=p.cv?p.cv.clipStart:Math.max(0,Math.max(prevT+2,(p.t||20)-14));
   const cEnd=p.cv?p.cv.clipEnd:(p.t||20)+1;
   const rallyTxt=p.cv?` · ${p.cv.rally} hit${p.cv.rally===1?'':'s'}`:'';
-  const selCls=isDraft?(p.cv.conf<85?'cv-low-sel':'cv-draft-sel'):'';
+  const selCls=isDraft?(p.cv.dirty?'cv-ed-sel':p.cv.conf<85?'cv-low-sel':'cv-draft-sel'):'';
   const cfPill=isDraft
-   ?`<span class="cv-cf ${p.cv.conf>=90?'hi':p.cv.conf>=75?'md':'lo'}" data-tip="CV confidence ${p.cv.conf}% · ${esc(p.cv.why)}">${p.cv.conf}%</span>`
-   :(p.cv&&p.cv.st==='accepted'?`<span class="cv-cf ok" data-tip="CV draft accepted · ${p.cv.conf}%">✓ CV</span>`:'');
+   ?(p.cv.dirty
+    ?`<span class="cv-cf ed-draft" data-tip="Edited by you · tap ✓ or Confirm all to save">✏️ Edited</span>`
+    :`<span class="cv-cf ${p.cv.conf>=90?'hi':p.cv.conf>=75?'md':'lo'}" data-tip="CV confidence ${p.cv.conf}% · ${esc(p.cv.why)}">${p.cv.conf}%</span>`)
+   :(p.cv&&p.cv.st==='accepted'?`<span class="cv-cf ok" data-tip="CV draft confirmed · ${p.cv.conf}%">✓ CV</span>`:'');
 
   return `<div class="pt2 cv-pt ${p.ed?'ed':''} ${p.dis?'dis':''} ${cvActiveClip&&cvActiveClip.mId===id&&cvActiveClip.i===i?'cur':''}" style="cursor:pointer;border-left-color:${p.w==='A'?'var(--ta)':'var(--tb)'}">
    <span class="n" data-seek="${i}" data-tip="Play clip for point ${i+1}">${i+1}</span>
@@ -10421,12 +10464,13 @@ matchPage=function(id){
    <select class="inp ${selCls}" data-ps="${i}" aria-label="Shot type" ${!curShot?'style="border-color:var(--red)"':''}><option value="">— shot —</option>${SHOTS[m.sport].map(s=>`<option ${s===curShot?'selected':''}>${s}</option>`).join('')}</select>
    <div class="cv-row-acts">
     ${cfPill}
-    ${isDraft?`<button type="button" class="cv-okbtn" data-cvok="${i}" data-tip="Accept CV suggestion (${esc(curShot)} · ${esc(curHow)})" aria-label="Accept CV draft for point ${i+1}">✓</button>`:''}
+    ${isDraft?`<button type="button" class="cv-okbtn" data-cvok="${i}" data-tip="Confirm point ${i+1} (${esc(curShot||'no shot')} · ${esc(curHow)})" aria-label="Confirm shot for point ${i+1}">✓</button>`:''}
     ${p.ed?'<span class="tagx e">edited</span>':''}${p.dis?'<span class="tagx d">disputed</span>':''}
     <button type="button" class="ib" data-pi="${i}" aria-label="Insert a point after" data-tip="Insert point after">＋</button>
     <button type="button" class="ib" data-pd="${i}" aria-label="Delete point" data-tip="Delete point">✕</button>
    </div>
-   ${isDraft&&p.cv.conf<85?`<span class="cv-why"><span>⚠️ <b>Low confidence (${p.cv.conf}%):</b> ${esc(p.cv.why)}</span></span>`:''}
+   ${isDraft&&!p.cv.dirty&&p.cv.conf<85?`<span class="cv-why"><span>⚠️ <b>Low confidence (${p.cv.conf}%):</b> ${esc(p.cv.why)}</span></span>`:''}
+   ${isDraft&&p.cv.dirty?`<span class="cv-why"><span>✏️ <b>Ready to confirm:</b> Tap <b>✓</b> on this row or <b>Confirm all</b> above to lock your edit.</span></span>`:''}
    ${p.note?`<span class="ptn">📝 ${esc(p.note)}</span>`:''}
   </div>`;
  }).join('')||`<div class="empty">No points match this filter. <button type="button" class="btn s o" style="margin-left:8px" data-cvfilt="all">Show all points</button></div>`;
@@ -10443,7 +10487,7 @@ matchPage=function(id){
    ${cvRenderPanel(m)}
    <div class="card">
     <div class="row" style="margin-bottom:12px;flex-wrap:wrap"><span class="seg" id="pF">${filts.map(x=>`<button class="${mFilt===x[0]?'on':''}" data-v="${x[0]}">${x[1]}</button>`).join('')}</span><span class="k ml nw">${m.pts.length} points</span></div>
-    ${easy&&!st.drafts&&st.missing?`<div class="note" style="margin-bottom:10px">Easy mode only logs who won each point. Run <b>CV Shot Assist</b> above or pick shot types below (${m.pts.length-st.missing}/${m.pts.length} filled).</div>`:st.drafts?`<div class="note" style="margin-bottom:10px">🤖 <b>${st.drafts} CV drafts waiting:</b> Yellow fields are CV suggestions. Tap <b>✓</b> to confirm, or pick a different shot to override.</div>`:''}
+    ${easy&&!st.drafts&&st.missing?`<div class="note" style="margin-bottom:10px">Easy mode only logs who won each point. Run <b>CV Shot Assist</b> above or pick shot types below (${m.pts.length-st.missing}/${m.pts.length} filled).</div>`:st.drafts?`<div class="note" style="margin-bottom:10px">🤖 <b>${st.drafts} CV drafts waiting:</b> Edit any dropdown freely — nothing locks until you tap <b>✓</b> on the row or <b>Confirm all</b> above.</div>`:''}
     <div class="col mpts" style="gap:6px" id="pts">${rowsHtml}</div>
    </div>
   </div>
@@ -10451,7 +10495,7 @@ matchPage=function(id){
    <div class="card"><span class="k">Score</span><b class="disp" style="font-size:40px;display:block">${m.sc}</b>${stPill(m.st)}<div class="spath" style="margin-top:10px;flex-wrap:wrap">${L.filter(x=>/GAME|SET/.test(x)).slice(-8).map(x=>`<b class="g">${x.replace('GAME ','')}</b>`).join('<i>›</i>')||'<i>No games yet</i>'}</div></div>
    ${cvRenderSideCard(m)}
    <div class="card"><h3 class="disp" style="margin:0 0 8px">Disputes</h3>${D.map(d=>`<div class="stline" style="margin-bottom:6px">⚖️ <span>Pt ${d.pt} · ${d.by.split(' ')[0]}</span><button class="btn s o ml" data-dis="${d.id}">${d.st==='open'?'Review':'View'}</button></div>`).join('')||'<div class="k" style="text-transform:none;letter-spacing:0">None</div>'}<button class="btn s o" id="mNewDis" style="margin-top:8px">＋ Log a dispute</button></div>
-   <div class="card"><h3 class="disp" style="margin:0 0 8px">Edit rules</h3><div class="note">CV only suggests shot types — it never changes the score. Confirming a CV draft is 1 tap. Changing who won a point still waits 3 seconds and logs to Audit.</div></div>
+   <div class="card"><h3 class="disp" style="margin:0 0 8px">Edit rules</h3><div class="note">CV only suggests shot types — it never changes the score. Edit drafts freely, then tap ✓ or Confirm all to lock them. Changing who won a point still waits 3 seconds.</div></div>
   </div>
  </div>`;
 };
@@ -10463,7 +10507,7 @@ bindMatch=function(id){
  if(!m)return;
  const dur=(m.pts[m.pts.length-1]||{t:60}).t+30;
 
- // Override #pts onchange so editing a CV draft's shot/how is fast & smooth while winner edits keep the 3s guard
+ // Override #pts onchange: editing a CV draft stages the change (does NOT auto-confirm!) while winner edits keep the 3s guard
  const ptsEl=$('#pts');
  if(ptsEl){
   ptsEl.onchange=e=>{
@@ -10474,15 +10518,11 @@ bindMatch=function(id){
    const field=d.pw!=null?'w':d.ph!=null?'how':'shot';
    const nv=t.value;
    if(field!=='w'&&p.cv&&p.cv.st==='draft'){
-    // Fast human correction on a CV draft — no 3s wait needed!
-    p.how=field==='how'?nv:p.cv.how;
-    p.shot=field==='shot'?nv:p.cv.shot;
-    p.cv.st='edited';
-    p.ed=1;
-    log('CV Assist','Edited CV draft',`${m.id} · point ${i+1} · ${field} → ${nv||'none'} (was CV ${p.cv.conf}%)`);
+    if(field==='how')p.cv.how=nv;
+    if(field==='shot')p.cv.shot=nv;
+    p.cv.dirty=true;
     if(typeof SFX!=='undefined')SFX.play('pop');
-    const st=cvStats(m);if(st.drafts===0)m.cv.st='verified';
-    toast(`Point ${i+1} saved · overrides CV draft`);
+    toast(`Point ${i+1} edited · tap ✓ or Confirm all to save`);
     render(true);
     return;
    }
@@ -10494,10 +10534,11 @@ bindMatch=function(id){
   };
  }
 
- const runBtn=$('#cvRun'),reBtn=$('#cvRescan'),accAll=$('#cvAccAll'),needVid=$('#cvNeedVid');
+ const runBtn=$('#cvRun'),reBtn=$('#cvRescan'),accAll=$('#cvAccAll'),confAll=$('#cvConfAll'),needVid=$('#cvNeedVid');
  if(runBtn)runBtn.onclick=()=>cvStartScan(m);
  if(reBtn)reBtn.onclick=()=>{cvClearDrafts(m,'ready');cvStartScan(m);};
  if(accAll)accAll.onclick=()=>cvAcceptHigh(m);
+ if(confAll)confAll.onclick=()=>cvConfirmAll(m);
  if(needVid)needVid.onclick=()=>mvAdd(m);
 
  const jumpClip=i=>{
