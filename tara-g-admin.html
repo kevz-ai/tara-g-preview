@@ -2623,6 +2623,112 @@ body.tv2-full .content{padding:12px 16px!important;gap:10px!important;height:100
  .tv2-wr-ft{flex-direction:column;text-align:center}
  .tv2-wr-ft b{white-space:normal}
 }
+/* ================= CV Shot Assist + Videographer Portal (cv- prefix) ================= */
+.cv-panel{border:3px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:3px 3px 0 var(--bd);padding:14px;display:flex;flex-direction:column;gap:12px}
+.cv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cv-title{display:flex;align-items:center;gap:8px;min-width:0;flex:1;flex-wrap:wrap}
+.cv-title h3{margin:0;font-size:18px;line-height:1.15}
+.cv-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cv-sub{font-size:13px;font-weight:600;color:var(--soft);margin:0;line-height:1.4}
+
+.cv-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cv-kpi{border:2px solid var(--bd);border-radius:12px;background:var(--chip);padding:9px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:2px;text-align:left;cursor:default;min-height:66px;transition:transform .14s var(--boing)}
+.cv-kpi.click{cursor:pointer}
+.cv-kpi.click:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--bd)}
+.cv-kpi.on{outline:3px solid var(--bd);background:var(--lime)}
+.cv-kpi .k{font-size:10px}
+.cv-kpi b{font:800 20px "Bricolage Grotesque",sans-serif;line-height:1.1;color:var(--ink)}
+.cv-kpi small{font-size:11px;font-weight:700;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-kpi.mint{background:var(--mint)}
+.cv-kpi.gold{background:var(--gold)}
+.cv-kpi.lav{background:var(--lav)}
+body.dark .cv-kpi.mint,body.dark .cv-kpi.gold,body.dark .cv-kpi.lav,body.dark .cv-kpi.on{color:#15151A}
+body.dark .cv-kpi.mint b,body.dark .cv-kpi.gold b,body.dark .cv-kpi.lav b,body.dark .cv-kpi.on b,
+body.dark .cv-kpi.mint .k,body.dark .cv-kpi.gold .k,body.dark .cv-kpi.lav .k,body.dark .cv-kpi.on .k,
+body.dark .cv-kpi.mint small,body.dark .cv-kpi.gold small,body.dark .cv-kpi.lav small,body.dark .cv-kpi.on small{color:#15151A}
+
+.cv-progwrap{display:flex;flex-direction:column;gap:8px}
+.cv-pbar{height:14px;border:2px solid var(--bd);border-radius:999px;background:var(--chip);overflow:hidden}
+.cv-pbar i{display:block;height:100%;background:var(--lime);border-right:2px solid var(--bd);transition:width .25s ease}
+.cv-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cv-step{border:2px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--chip);font-size:11px;font-weight:800;color:var(--soft);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-step.done{background:var(--mint);border-color:var(--bd);color:#15151A}
+.cv-step.run{background:var(--gold);border-color:var(--bd);color:#15151A}
+
+/* Timeline rally clip highlight */
+.mvid .tl .cv-clip{position:absolute;top:2px;height:26px;background:var(--lime);opacity:.45;border-left:2px solid var(--lime);border-right:2px solid var(--lime);border-radius:4px;pointer-events:none;transition:left .2s ease,width .2s ease}
+
+/* Upgraded point review rows */
+.pt2.cv-pt{grid-template-columns:28px 72px 132px minmax(100px,1fr) 124px 112px 118px;gap:6px}
+.cv-clipbtn{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:3px 6px;font:700 11px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cv-clipbtn:hover{border-color:var(--bd);background:var(--lime);color:#15151A}
+.cv-draft-sel{border-color:var(--bd)!important;background:#FFF7D6!important;color:#15151A!important}
+.cv-low-sel{border-color:var(--red)!important;background:#FFE4E0!important;color:#15151A!important}
+.cv-cf{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;border:2px solid var(--bd);font:800 11px "DM Sans",sans-serif;white-space:nowrap;color:#15151A}
+.cv-cf.hi{background:var(--mint)}
+.cv-cf.md{background:var(--gold)}
+.cv-cf.lo{background:var(--clay);color:#15151A}
+.cv-cf.ok{background:var(--lime)}
+.cv-okbtn{width:26px;height:26px;border-radius:8px;border:2px solid var(--bd);background:var(--lime);color:#15151A;font-weight:900;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.cv-okbtn:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--bd)}
+.cv-row-acts{display:flex;align-items:center;gap:4px;justify-content:flex-end}
+.cv-why{grid-column:1/-1;font-size:11px;font-weight:600;color:var(--soft);padding:2px 0 0 34px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+/* Sidebar CV pipeline card */
+.cv-side-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:2px dashed var(--line);font-size:12px;font-weight:700}
+.cv-side-row:last-of-type{border-bottom:0}
+.cv-demo-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.cv-demo-btns .btn{justify-content:center;padding:6px 8px;font-size:11px}
+
+/* Match list CV badge */
+.cv-mpill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;border:2px solid var(--bd);font:800 11px "DM Sans",sans-serif;white-space:nowrap;color:#15151A}
+.cv-mpill.hi{background:var(--mint)}
+.cv-mpill.md{background:var(--gold)}
+.cv-mpill.rd{background:var(--sky)}
+.cv-mpill.no{background:var(--chip);color:var(--soft);border-color:var(--line)}
+
+/* Videographer tab inside #/drop */
+.cv-vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.cv-vgrid > .card{display:flex;flex-direction:column;gap:12px}
+.cv-cam{border:3px solid var(--bd);border-radius:14px;background:#15151A;color:#FFF6E8;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:210px;flex:1;position:relative}
+.cv-cam-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cv-rec-dot{width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block}
+.cv-rec-dot.off{background:#666}
+.cv-cam-stage{flex:1;border:2px dashed rgba(255,246,232,.35);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.cv-court-mini{width:152px;height:74px;border:2px solid #FFF6E8;border-radius:4px;position:relative;background:#1E5AA8}
+.cv-court-mini.pb{background:#1F7A65}
+.cv-court-mini::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#FFF6E8}
+.cv-court-mini::after{content:"";position:absolute;left:16%;right:16%;top:14%;bottom:14%;border:1px solid rgba(255,246,232,.7)}
+.cv-chunks{display:flex;flex-wrap:wrap;gap:6px;max-height:76px;overflow:auto}
+.cv-chunk{border:2px solid var(--bd);border-radius:8px;background:var(--mint);color:#15151A;padding:3px 7px;font:800 11px "DM Sans",sans-serif;white-space:nowrap}
+.cv-chunk.up{background:var(--gold)}
+.cv-uplist{display:flex;flex-direction:column;gap:6px;max-height:160px;overflow:auto}
+#pF{max-width:100%;overflow-x:auto;scrollbar-width:none}
+
+/* Responsive */
+@media (max-width:1180px){
+ .pt2.cv-pt{grid-template-columns:28px 66px 116px minmax(90px,1fr) 110px 104px auto}
+}
+@media (max-width:960px){
+ .cv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cv-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cv-vgrid{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+ .cv-head{flex-direction:column;align-items:stretch}
+ .cv-title{flex:none}
+ .cv-acts{justify-content:flex-start}
+ .pt2.cv-pt{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:6px;padding:8px}
+ .pt2.cv-pt select{display:block;min-width:0;width:100%}
+ .pt2.cv-pt .n{grid-column:1/2}
+ .pt2.cv-pt .sc{grid-column:2/4}
+ .pt2.cv-pt .cv-clipbtn{grid-column:4/7;justify-self:end}
+ .pt2.cv-pt select[data-pw]{grid-column:1/3}
+ .pt2.cv-pt select[data-ph]{grid-column:3/5}
+ .pt2.cv-pt select[data-ps]{grid-column:5/7}
+ .pt2.cv-pt .cv-row-acts{grid-column:1/7;justify-content:space-between}
+ .cv-why{padding-left:0}
+}
 /* ===== Preview-only Floating Tweaks Inspector (prefix twk-) ===== */
 #tgTweaks{position:fixed;right:14px;bottom:14px;z-index:900;font-family:"DM Sans",system-ui,sans-serif;pointer-events:none}
 #tgTweaks>*{pointer-events:auto}
@@ -9919,6 +10025,722 @@ queueMicrotask(()=>{
  if(curHash()==='#/photos')render(true);
  else rlApplyRole();
 });
+
+/* ================= CV Shot Assist + Videographer Portal (cvassist.js) ================= */
+let cvActiveClip=null,cvScanTimers={},cvDropTab='photos',cvVidEv='mp8',cvVidMatch='M-2229';
+let cvRecState={on:false,sec:0,chunks:[],timer:null,matchId:'M-2230'};
+let cvUploads=[];
+
+const CV_STEPS=[
+ {ic:'✂️',lbl:'Cut rally clips'},
+ {ic:'📐',lbl:'Court lines'},
+ {ic:'🎾',lbl:'Ball & pose'},
+ {ic:'📊',lbl:'Score confidence'}
+];
+
+const CV_WHY={
+ tennis:{
+  'Ace':['1-shot serve · clean ace past returner','1-shot serve · wide ace untouched'],
+  'Double fault':['2nd serve landed long past service line','2nd serve clipped the net tape'],
+  'Winner':['clean winner past baseline reach','angled shot bounced twice before reach','down-the-line winner after approach'],
+  'Forced error':['heavy pace forced late frame miss','deep ball pushed opponent off balance'],
+  'Unforced error':['ball sailed long past the baseline','shot clipped top of net on neutral ball','wide miss during crosscourt rally']
+ },
+ pickleball:{
+  'Ace':['serve landed deep and untouched','fast serve missed on return'],
+  'Double fault':['serve landed short in the kitchen','serve sailed long past baseline'],
+  'Winner':['clean put-away volley at the kitchen','fast drive passed through the middle','soft dink drew empty court angle'],
+  'Forced error':['speed-up at chest forced pop-up miss','low third-shot drop forced net error'],
+  'Unforced error':['dink clipped net tape during soft rally','drive sailed long past the baseline','volley missed wide near sideline']
+ }
+};
+
+function cvFmtT(s){
+ s=Math.max(0,Math.floor(s||0));
+ return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+}
+
+function cvSeedHash(str){
+ let h=2166136261;
+ for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+ return (h>>>0)||1337;
+}
+
+function cvCostPhp(m){
+ return Math.max(2,Math.min(12,Math.round((m.pts.length||20)*0.16)));
+}
+
+function cvInitMatch(m){
+ if(!m)return;
+ mvInit(m);
+ if(!m.cv){
+  const hasVid=m.vids&&m.vids.length>0;
+  m.cv={
+   st:hasVid?'ready':'none',
+   pct:0,
+   step:0,
+   model:'TrackNetV3 + RTMPose',
+   costPhp:cvCostPhp(m),
+   clips:m.pts.length,
+   syncedBy:hasVid?'Video timestamp (auto)':'—',
+   autoRun:true
+  };
+ }else{
+  m.cv.clips=m.pts.length;
+  m.cv.costPhp=cvCostPhp(m);
+  if((!m.vids||!m.vids.length)&&m.cv.st==='ready')m.cv.st='none';
+  if(m.vids&&m.vids.length&&m.cv.st==='none')m.cv.st='ready';
+ }
+}
+
+function cvBuildDrafts(m){
+ cvInitMatch(m);
+ const r=LCG(cvSeedHash(m.id+'|'+m.sport+'|cv52'));
+ const sh=SHOTS[m.sport]||SHOTS.tennis;
+ const whyPool=CV_WHY[m.sport]||CV_WHY.tennis;
+ const howWeights=['Winner','Unforced error','Forced error','Winner','Unforced error','Ace','Double fault'];
+ m.pts.forEach((p,i)=>{
+  const prevT=i>0?(m.pts[i-1].t||0):0;
+  const ptT=p.t||((i+1)*22);
+  const clipStart=Math.max(0,Math.max(prevT+2,ptT-14));
+  const clipEnd=ptT+1;
+  // Keep already-filled human Pro points verified; only draft empty or unverified ones
+  if(p.shot&&(!p.cv||p.cv.st==='accepted'||p.cv.st==='edited')&&m.mode==='Pro'&&p.how&&p.how!=='Point'){
+   const rally=p.how==='Ace'||p.how==='Double fault'?1:(2+Math.floor(r()*7));
+   p.cv={how:p.how,shot:p.shot,rally,conf:96,clipStart,clipEnd,why:`${rally}-shot rally · logged live by umpire`,st:'accepted'};
+   return;
+  }
+  const how=howWeights[Math.floor(r()*howWeights.length)];
+  const shot=(how==='Ace'||how==='Double fault')?'Serve':sh[Math.floor(r()*sh.length)];
+  const rally=(how==='Ace'||how==='Double fault')?1:(2+Math.floor(r()*9));
+  // Deterministic confidence split: ~72% high (90-99), ~18% medium (74-84), ~10% low (58-71)
+  const roll=r();
+  let conf;
+  if(roll<0.72)conf=90+Math.floor(r()*10);
+  else if(roll<0.90)conf=74+Math.floor(r()*11);
+  else conf=58+Math.floor(r()*14);
+  const pool=whyPool[how]||['rally clip analyzed'];
+  let why=pool[Math.floor(r()*pool.length)];
+  if(conf<72)why=`${rally}-shot rally · fast blur / player blocked view (${why})`;
+  else if(conf<85)why=`${rally}-shot rally · close bounce near line (${why})`;
+  else why=`${rally}-shot rally · ${why}`;
+  p.cv={how,shot,rally,conf,clipStart,clipEnd,why,st:'draft'};
+ });
+ m.cv.st=cvStats(m).drafts?'done':'verified';
+ m.cv.pct=100;
+ m.cv.step=4;
+}
+
+function cvStats(m){
+ cvInitMatch(m);
+ let drafts=0,hi=0,check=0,verified=0,missing=0;
+ m.pts.forEach(p=>{
+  if(!p.shot&&!(p.cv&&p.cv.st==='draft'))missing++;
+  if(p.cv){
+   if(p.cv.st==='draft'){
+    drafts++;
+    if(p.cv.conf>=90)hi++;
+    if(p.cv.conf<85)check++;
+   }else{
+    verified++;
+   }
+  }else if(p.shot){
+   verified++;
+  }
+ });
+ return {total:m.pts.length,drafts,hi,check,verified,missing};
+}
+
+function cvStartScan(m,silent){
+ cvInitMatch(m);
+ if(!m.vids||!m.vids.length){
+  if(!silent)toast('Add a court video first to run CV Shot Assist');
+  return;
+ }
+ if(cvScanTimers[m.id]){clearInterval(cvScanTimers[m.id]);delete cvScanTimers[m.id];}
+ m.cv.st='scanning';m.cv.pct=8;m.cv.step=0;
+ log('CV Assist','Started video scan',`${m.id} · ${m.pts.length} timestamp clips`);
+ if(!silent&&typeof SFX!=='undefined')SFX.play('pop');
+ render(true);
+ const ticks=[
+  {pct:28,step:0},
+  {pct:54,step:1},
+  {pct:80,step:2},
+  {pct:96,step:3},
+  {pct:100,step:4}
+ ];
+ let idx=0;
+ cvScanTimers[m.id]=setInterval(()=>{
+  const t=ticks[idx++];
+  if(!t){
+   clearInterval(cvScanTimers[m.id]);delete cvScanTimers[m.id];
+   cvBuildDrafts(m);
+   const st=cvStats(m);
+   log('CV Assist','Scan finished',`${m.id} · ${st.hi} high (90%+), ${st.check} need check`);
+   if(typeof SFX!=='undefined')SFX.play('ok');
+   if(!silent)toast(`CV scan done · ${st.hi} high confidence, ${st.check} to check`);
+   render(true);
+   return;
+  }
+  m.cv.pct=t.pct;m.cv.step=t.step;
+  if(curHash()==='#/match-'+m.id||curHash()==='#/drop')render(true);
+ },420);
+}
+
+function cvAcceptOne(m,idx){
+ const p=m.pts[idx];
+ if(!p||!p.cv)return;
+ p.how=p.cv.how;
+ p.shot=p.cv.shot;
+ p.cv.st='accepted';
+ const st=cvStats(m);
+ if(st.drafts===0)m.cv.st='verified';
+ log('CV Assist','Accepted shot draft',`${m.id} · point ${idx+1} · ${p.shot} (${p.how}) · ${p.cv.conf}%`);
+ if(typeof SFX!=='undefined')SFX.play('pop');
+ toast(`Point ${idx+1} verified · ${p.shot} ${p.how.toLowerCase()}`);
+ render(true);
+}
+
+function cvAcceptHigh(m){
+ let count=0;
+ m.pts.forEach(p=>{
+  if(p.cv&&p.cv.st==='draft'&&p.cv.conf>=90){
+   p.how=p.cv.how;
+   p.shot=p.cv.shot;
+   p.cv.st='accepted';
+   count++;
+  }
+ });
+ if(!count)return toast('No 90%+ drafts left to accept');
+ const st=cvStats(m);
+ if(st.drafts===0)m.cv.st='verified';
+ log('CV Assist','Accepted all 90%+ shots',`${m.id} · ${count} points verified`);
+ if(typeof SFX!=='undefined')SFX.play('ok');
+ toast(`Accepted ${count} high-confidence shots · ${st.check} left to check`);
+ if(st.check>0)mFilt='cvcheck';
+ render(true);
+}
+
+function cvClearDrafts(m,targetSt){
+ m.pts.forEach(p=>{
+  if(m.mode==='Easy'){p.how='Point';p.shot='';}
+  delete p.cv;
+ });
+ if(targetSt==='none'){m.vids=[];m.vsel=0;m.cv.st='none';m.cv.syncedBy='—';}
+ else{
+  if(!m.vids||!m.vids.length){
+   m.vids=[{id:nid(),n:m.court+' · iPhone 60fps',ic:'📱',kind:'file',src:'Uploaded · '+m.court.toLowerCase().replace(/\s/g,'')+'_60fps.mov · auto-aligned',off:0,synced:true}];
+   m.vsel=m.vids[0].id;
+  }
+  m.cv.st='ready';m.cv.pct=0;m.cv.step=0;m.cv.syncedBy='Video timestamp (auto)';
+ }
+ mFilt='all';
+}
+
+/* Pre-seed realistic demo matches so owner can inspect CV Assist right away */
+function cvSeedDefaults(){
+ const m1=MATCHES.find(x=>x.id==='M-2229');
+ if(m1){
+  m1.vids=[{id:1,n:'Court 3 · iPhone 15 Pro 60fps',ic:'📱',kind:'file',src:'Uploaded by Videographer · court3_60fps.mov · auto-aligned by clock',off:0,synced:true}];
+  m1.vsel=1;
+  cvInitMatch(m1);
+  cvBuildDrafts(m1);
+  m1.cv.syncedBy='Video timestamp (auto)';
+ }
+ const m2=MATCHES.find(x=>x.id==='M-2201');
+ if(m2){
+  m2.vids=[{id:1,n:'Court A · Fence Cam 60fps',ic:'📱',kind:'file',src:'Uploaded · courta_pickle60fps.mp4 · auto-aligned by clock',off:0,synced:true}];
+  m2.vsel=1;
+  cvInitMatch(m2);
+  m2.cv.st='ready';
+  m2.cv.syncedBy='Video timestamp (auto)';
+ }
+ const m3=MATCHES.find(x=>x.id==='M-2221');
+ if(m3){
+  m3.vids=[{id:1,n:'Court 2 camera',ic:'📁',kind:'file',src:'Uploaded · court2_cam.mp4 · lined up from point 1',off:0,synced:true}];
+  m3.vsel=1;
+  cvInitMatch(m3);
+  cvBuildDrafts(m3);
+  m3.cv.syncedBy='Point 1 manual sync';
+ }
+ cvUploads=[
+  {id:1,mId:'M-2229',ev:'mp8',name:'court3_60fps.mov',size:'486 MB · 720p 60fps',sync:'Auto-aligned',st:'done'},
+  {id:2,mId:'M-2201',ev:'pn3',name:'courta_pickle60fps.mp4',size:'312 MB · 720p 60fps',sync:'Auto-aligned',st:'ready'}
+ ];
+}
+
+/* Helper: Match status pill for #/matches table */
+function cvMatchPill(m){
+ cvInitMatch(m);
+ const st=cvStats(m);
+ if(m.cv.st==='scanning')return `<span class="cv-mpill rd nw" data-tip="CV Shot Assist is scanning clips">🤖 ${m.cv.pct}%</span>`;
+ if(m.cv.st==='done'&&st.drafts>0)return `<span class="cv-mpill md nw" data-tip="${st.hi} high (90%+), ${st.check} need check">🤖 ${st.check?st.check+' to check':st.drafts+' drafts'}</span>`;
+ if(m.cv.st==='verified')return `<span class="cv-mpill hi nw" data-tip="All CV shot tags verified">✓ CV tagged</span>`;
+ if(m.cv.st==='ready'&&m.mode==='Easy')return `<span class="cv-mpill rd nw" data-tip="Video uploaded · ready for CV Shot Assist">🤖 Ready</span>`;
+ return '';
+}
+
+/* Videographer Magic Link Modal (mirrors Photographer Magic Drop Link) */
+function openVideoDropModal(){
+ const evId=mEvF||cvVidEv||'mp8';
+ const dl=DROPLINKS[evId]||(DROPLINKS[evId]={token:`${evId}-drop`,exp:'Expires 24 h after session',on:1,uploads:0});
+ const link=`tarag.ph/drop/${dl.token}-video`;
+ modal(`${mHead('🎥 Videographer Upload Link · '+esc(ev(evId).name))}
+  <div class="note" style="margin-bottom:12px">Send this 24-hour link to your court videographer. They upload 60fps match videos straight to the right court — no admin access needed.</div>
+  <div class="row" style="gap:8px;margin-bottom:12px"><input class="inp" readonly value="${esc(link)}" style="flex:1"><button type="button" class="btn s o nw" data-copy="${esc(link)}">⧉ Copy</button></div>
+  <label class="tg"><span>Auto-run CV Shot Assist on upload<small>Slices clips by umpire timestamps and drafts shot types (~₱4/match)</small></span><input type="checkbox" id="vdlAuto" checked></label>
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" class="btn o nw" id="vdlOpen">Open Videographer Portal →</button><button type="button" class="btn nw" onclick="closeModal()">Done</button></div>`);
+ const op=$('#vdlOpen');
+ if(op)op.onclick=()=>{cvDropTab='video';cvVidEv=evId;closeModal();go('drop');};
+}
+
+/* ================= Hook 1: Enhanced Match Video Review (#/match-<id>) ================= */
+function cvRenderPanel(m){
+ cvInitMatch(m);
+ const st=cvStats(m);
+ const hasVid=m.vids&&m.vids.length>0;
+ const badge=m.cv.st==='scanning'?`<span class="pill gold nw">⏳ Scanning ${m.cv.pct}%</span>`
+  :m.cv.st==='done'&&st.drafts?`<span class="pill gold nw">🤖 ${st.drafts} drafts ready</span>`
+  :m.cv.st==='verified'?`<span class="pill mint nw">✓ All ${st.total} shots verified</span>`
+  :hasVid?`<span class="pill sky nw">Ready to scan</span>`
+  :`<span class="pill ghost nw">Needs video</span>`;
+
+ let acts='';
+ if(!hasVid){
+  acts=`<button type="button" class="btn s nw" id="cvNeedVid" data-tip="Upload a court video so CV can scan each rally">＋ Add video to scan</button>`;
+ }else if(m.cv.st==='ready'){
+  acts=`<button type="button" class="btn s nw" id="cvRun" data-tip="Slice clips by umpire timestamps and detect shot types">▶ Run CV Scan</button>`;
+ }else if(m.cv.st==='scanning'){
+  acts=`<button type="button" class="btn s o nw" disabled>⏳ Cutting &amp; scanning…</button>`;
+ }else if(m.cv.st==='done'&&st.drafts){
+  acts=`${st.hi?`<button type="button" class="btn s nw" id="cvAccAll" data-tip="Accept all ${st.hi} high-confidence (90%+) shot suggestions">✓ Accept all 90%+ (${st.hi})</button>`:''}<button type="button" class="btn s o nw" id="cvRescan" data-tip="Re-run CV scan on this video">↻ Rescan</button>`;
+ }else{
+  acts=`<button type="button" class="btn s o nw" id="cvRescan" data-tip="Re-run CV scan on this video">↻ Rescan</button>`;
+ }
+
+ let body='';
+ if(!hasVid){
+  body=`<p class="cv-sub">Upload the court video once. Tara G! uses the umpire's <b>${m.pts.length} point timestamps</b> to cut only the active rally clips (~10–14s each) and draft shot types + confidence %.</p>`;
+ }else if(m.cv.st==='ready'){
+  body=`<p class="cv-sub">Video is aligned (<b>${esc(m.cv.syncedBy)}</b>). Ready to slice <b>${m.pts.length} rally clips</b> and draft shot types — the umpire's score never changes.</p>`;
+ }else if(m.cv.st==='scanning'){
+  const doneClips=Math.min(m.pts.length,Math.max(1,Math.round(m.pts.length*(m.cv.pct/100))));
+  body=`<div class="cv-progwrap">
+   <div class="row"><small class="nw" style="font-weight:800">Processing ${doneClips} / ${m.pts.length} timestamp clips…</small><b class="disp ml nw">${m.cv.pct}%</b></div>
+   <div class="cv-pbar"><i style="width:${m.cv.pct}%"></i></div>
+   <div class="cv-steps">${CV_STEPS.map((s,ix)=>`<div class="cv-step ${ix<m.cv.step?'done':ix===m.cv.step?'run':''}"><span>${ix<m.cv.step?'✓':s.ic}</span><span class="nw">${s.lbl}</span></div>`).join('')}</div>
+  </div>`;
+ }else{
+  body=`<div class="cv-kpis">
+   <div class="cv-kpi"><span class="k nw">Clips sliced</span><b>${st.total}</b><small>From umpire timestamps</small></div>
+   <button type="button" class="cv-kpi mint click ${mFilt==='cvhi'?'on':''}" data-cvfilt="cvhi" data-tip="Show high-confidence 90%+ drafts"><span class="k nw">High 90%+</span><b>${st.hi}</b><small>${st.hi?'Ready for 1-click accept':'All accepted ✓'}</small></button>
+   <button type="button" class="cv-kpi ${st.check?'gold':'mint'} click ${mFilt==='cvcheck'?'on':''}" data-cvfilt="cvcheck" data-tip="Filter to only uncertain points under 85%"><span class="k nw">Needs check</span><b>${st.check}</b><small>${st.check?'Under 85% · tap to review':'Zero low-confidence left'}</small></button>
+   <div class="cv-kpi lav"><span class="k nw">Verified</span><b>${st.verified} / ${st.total}</b><small>${st.drafts?st.drafts+' drafts waiting':'Ready to lock final'}</small></div>
+  </div>`;
+ }
+
+ return `<div class="cv-panel" id="cvPanel">
+  <div class="cv-head">
+   <div class="cv-title"><h3 class="disp nw">🤖 CV Shot Assist</h3>${badge}<span class="pill ghost nw" data-tip="Estimated serverless GPU cost for ${m.pts.length} sliced clips">~₱${m.cv.costPhp} · ${m.pts.length} clips</span></div>
+   <div class="cv-acts">${acts}</div>
+  </div>
+  ${body}
+ </div>`;
+}
+
+function cvRenderSideCard(m){
+ cvInitMatch(m);
+ const st=cvStats(m);
+ return `<div class="card">
+  <div class="row" style="margin-bottom:8px"><h3 class="disp nw" style="margin:0">CV Pipeline</h3><span class="pill ghost ml nw">Gate 4 spec</span></div>
+  <div class="cv-side-row"><span class="k nw">Engine</span><span class="nw">${esc(m.cv.model)}</span></div>
+  <div class="cv-side-row"><span class="k nw">Clock sync</span><span class="nw">${esc(m.cv.syncedBy)}</span></div>
+  <div class="cv-side-row"><span class="k nw">Est. GPU cost</span><span class="nw">~₱${m.cv.costPhp} (${st.total} clips)</span></div>
+  <div class="cv-side-row"><span class="k nw">Score rule</span><span class="nw">Umpire always wins</span></div>
+  <div style="margin-top:10px"><span class="k nw">Preview CV states</span>
+   <div class="cv-demo-btns">
+    <button type="button" class="btn s o nw" data-cvdemo="none" data-tip="Preview with no video uploaded">No video</button>
+    <button type="button" class="btn s o nw" data-cvdemo="ready" data-tip="Preview video uploaded, ready to scan">Ready</button>
+    <button type="button" class="btn s o nw" data-cvdemo="done" data-tip="Preview CV drafts ready for review">Drafts ready</button>
+    <button type="button" class="btn s o nw" data-cvdemo="verified" data-tip="Preview all shots accepted and verified">All verified</button>
+   </div>
+  </div>
+ </div>`;
+}
+
+const _origMatchPage=matchPage;
+matchPage=function(id){
+ const m=MATCHES.find(x=>x.id===id);
+ if(!m)return _origMatchPage(id);
+ cvInitMatch(m);
+ const L=scoreOf(m).L;
+ const D=DISPUTES.filter(d=>d.m===id);
+ const st=cvStats(m);
+ const easy=m.mode==='Easy';
+ const fmtT=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+ const dur=(m.pts[m.pts.length-1]||{t:60}).t+30;
+ const v=m.vids.find(x=>x.id===m.vsel)||m.vids[0]||{n:'No video yet',src:'',ic:'',kind:'none'};
+ const clipBar=cvActiveClip&&cvActiveClip.mId===id?`<span class="cv-clip" id="cvClipBar" style="left:${(cvActiveClip.start/dur*100).toFixed(2)}%;width:${Math.max(1.5,((cvActiveClip.end-cvActiveClip.start)/dur*100)).toFixed(2)}%"></span>`:`<span class="cv-clip" id="cvClipBar" style="display:none"></span>`;
+
+ const filts=[
+  ['all','All points'],
+  ...(st.check?[['cvcheck',`⚡ Check (${st.check})`]]:[]),
+  ...(st.drafts?[['cvdraft',`🤖 Drafts (${st.drafts})`]]:[]),
+  ...(st.hi?[['cvhi',`90%+ (${st.hi})`]]:[]),
+  ['ed','Edited'],
+  ['dis','Disputed'],
+  ['miss','Missing shot']
+ ];
+
+ const rowsHtml=m.pts.map((p,i)=>{
+  const isDraft=p.cv&&p.cv.st==='draft';
+  if(mFilt==='ed'&&!p.ed)return'';
+  if(mFilt==='dis'&&!p.dis)return'';
+  if(mFilt==='miss'&&(p.shot||isDraft))return'';
+  if(mFilt==='cvcheck'&&!(isDraft&&p.cv.conf<85))return'';
+  if(mFilt==='cvdraft'&&!isDraft)return'';
+  if(mFilt==='cvhi'&&!(isDraft&&p.cv.conf>=90))return'';
+
+  const curHow=isDraft?p.cv.how:p.how;
+  const curShot=isDraft?p.cv.shot:p.shot;
+  const prevT=i>0?(m.pts[i-1].t||0):0;
+  const cStart=p.cv?p.cv.clipStart:Math.max(0,Math.max(prevT+2,(p.t||20)-14));
+  const cEnd=p.cv?p.cv.clipEnd:(p.t||20)+1;
+  const rallyTxt=p.cv?` · ${p.cv.rally} hit${p.cv.rally===1?'':'s'}`:'';
+  const selCls=isDraft?(p.cv.conf<85?'cv-low-sel':'cv-draft-sel'):'';
+  const cfPill=isDraft
+   ?`<span class="cv-cf ${p.cv.conf>=90?'hi':p.cv.conf>=75?'md':'lo'}" data-tip="CV confidence ${p.cv.conf}% · ${esc(p.cv.why)}">${p.cv.conf}%</span>`
+   :(p.cv&&p.cv.st==='accepted'?`<span class="cv-cf ok" data-tip="CV draft accepted · ${p.cv.conf}%">✓ CV</span>`:'');
+
+  return `<div class="pt2 cv-pt ${p.ed?'ed':''} ${p.dis?'dis':''} ${cvActiveClip&&cvActiveClip.mId===id&&cvActiveClip.i===i?'cur':''}" style="cursor:pointer;border-left-color:${p.w==='A'?'var(--ta)':'var(--tb)'}">
+   <span class="n" data-seek="${i}" data-tip="Play clip for point ${i+1}">${i+1}</span>
+   <span class="sc">${L[i]}</span>
+   <button type="button" class="cv-clipbtn" data-clip="${i}" data-tip="Jump to sliced rally clip (${cvFmtT(cStart)}–${cvFmtT(cEnd)})">🎬 ${cvFmtT(cStart)}–${cvFmtT(cEnd)}${rallyTxt}</button>
+   <select class="inp" data-pw="${i}" aria-label="Point winner"><option value="A" ${p.w==='A'?'selected':''}>${esc(m.a)}</option><option value="B" ${p.w==='B'?'selected':''}>${esc(m.b)}</option></select>
+   <select class="inp ${selCls}" data-ph="${i}" aria-label="How point ended">${(easy&&!isDraft?['Point',...HOWS]:HOWS).map(h=>`<option ${h===curHow?'selected':''}>${h}</option>`).join('')}</select>
+   <select class="inp ${selCls}" data-ps="${i}" aria-label="Shot type" ${!curShot?'style="border-color:var(--red)"':''}><option value="">— shot —</option>${SHOTS[m.sport].map(s=>`<option ${s===curShot?'selected':''}>${s}</option>`).join('')}</select>
+   <div class="cv-row-acts">
+    ${cfPill}
+    ${isDraft?`<button type="button" class="cv-okbtn" data-cvok="${i}" data-tip="Accept CV suggestion (${esc(curShot)} · ${esc(curHow)})" aria-label="Accept CV draft for point ${i+1}">✓</button>`:''}
+    ${p.ed?'<span class="tagx e">edited</span>':''}${p.dis?'<span class="tagx d">disputed</span>':''}
+    <button type="button" class="ib" data-pi="${i}" aria-label="Insert a point after" data-tip="Insert point after">＋</button>
+    <button type="button" class="ib" data-pd="${i}" aria-label="Delete point" data-tip="Delete point">✕</button>
+   </div>
+   ${isDraft&&p.cv.conf<85?`<span class="cv-why"><span>⚠️ <b>Low confidence (${p.cv.conf}%):</b> ${esc(p.cv.why)}</span></span>`:''}
+   ${p.note?`<span class="ptn">📝 ${esc(p.note)}</span>`:''}
+  </div>`;
+ }).join('')||`<div class="empty">No points match this filter. <button type="button" class="btn s o" style="margin-left:8px" data-cvfilt="all">Show all points</button></div>`;
+
+ return head(`${m.a} vs ${m.b}`,`${m.id} · ${ev(m.ev).name} · ${m.court} · umpire ${m.ump} · ${m.mode} mode`,`${m.st==='review'?`<button class="btn" id="mFin">✓ Mark final</button>`:''}<button class="btn o nw" id="mAddPt">＋ Add point</button><button class="btn o nw" id="mShare">🔗 Share${m.pub?' · public':''}</button>`,['Matches','matches'])+
+ `<div class="grid" style="grid-template-columns:minmax(0,1fr) 280px;align-items:start">
+  <div class="col" style="gap:16px;min-width:0">
+   <div class="mvid">
+    <div class="vbar">${m.vids.map(x=>`<button class="vchip ${x.id===v.id?'on':''}" data-vsel="${x.id}" data-tip="${esc(x.src)}">${x.ic} <span class="nw">${esc(x.n)}</span></button>`).join('')}<button class="vchip add" id="vAdd">${m.vids.length?'＋ Add angle':'＋ Add video'}</button><label class="vovt ml" data-tip="Show the score at that moment on top of the video"><input type="checkbox" id="vOvT" ${MVOV?'checked':''}> Score overlay</label></div>
+    <div class="scrn">${mvPlayer(v)}${MVOV&&v.kind!=='none'?`<div class="vov" id="vOv"><b class="nw">${esc(m.a)}</b><span>0–0</span><b class="nw">${esc(m.b)}</b></div>`:''}${v.kind==='none'?'':`<span id="vCap" style="font-weight:700">${esc(v.n)} · tap a point or clip to jump to that rally</span>`}</div>
+    <div class="tl" id="vTl">${clipBar}${m.pts.map(p=>`<i class="${p.w==='A'?'a':'b'}" style="left:${p.t/dur*100}%"></i>`).join('')}<span class="ph2" id="vPh" style="left:0"></span><span class="vtip" id="vTip"></span></div>
+    <div class="vtime"><span id="vNow">0:00</span><span class="k" style="text-transform:none;letter-spacing:0">Drag to scrub · lime bar shows active rally clip</span><span>${fmtT(dur)}</span></div>
+   </div>
+   ${cvRenderPanel(m)}
+   <div class="card">
+    <div class="row" style="margin-bottom:12px;flex-wrap:wrap"><span class="seg" id="pF">${filts.map(x=>`<button class="${mFilt===x[0]?'on':''}" data-v="${x[0]}">${x[1]}</button>`).join('')}</span><span class="k ml nw">${m.pts.length} points</span></div>
+    ${easy&&!st.drafts&&st.missing?`<div class="note" style="margin-bottom:10px">Easy mode only logs who won each point. Run <b>CV Shot Assist</b> above or pick shot types below (${m.pts.length-st.missing}/${m.pts.length} filled).</div>`:st.drafts?`<div class="note" style="margin-bottom:10px">🤖 <b>${st.drafts} CV drafts waiting:</b> Yellow fields are CV suggestions. Tap <b>✓</b> to confirm, or pick a different shot to override.</div>`:''}
+    <div class="col mpts" style="gap:6px" id="pts">${rowsHtml}</div>
+   </div>
+  </div>
+  <div class="col side-sticky">
+   <div class="card"><span class="k">Score</span><b class="disp" style="font-size:40px;display:block">${m.sc}</b>${stPill(m.st)}<div class="spath" style="margin-top:10px;flex-wrap:wrap">${L.filter(x=>/GAME|SET/.test(x)).slice(-8).map(x=>`<b class="g">${x.replace('GAME ','')}</b>`).join('<i>›</i>')||'<i>No games yet</i>'}</div></div>
+   ${cvRenderSideCard(m)}
+   <div class="card"><h3 class="disp" style="margin:0 0 8px">Disputes</h3>${D.map(d=>`<div class="stline" style="margin-bottom:6px">⚖️ <span>Pt ${d.pt} · ${d.by.split(' ')[0]}</span><button class="btn s o ml" data-dis="${d.id}">${d.st==='open'?'Review':'View'}</button></div>`).join('')||'<div class="k" style="text-transform:none;letter-spacing:0">None</div>'}<button class="btn s o" id="mNewDis" style="margin-top:8px">＋ Log a dispute</button></div>
+   <div class="card"><h3 class="disp" style="margin:0 0 8px">Edit rules</h3><div class="note">CV only suggests shot types — it never changes the score. Confirming a CV draft is 1 tap. Changing who won a point still waits 3 seconds and logs to Audit.</div></div>
+  </div>
+ </div>`;
+};
+
+const _origBindMatch=bindMatch;
+bindMatch=function(id){
+ _origBindMatch(id);
+ const m=MATCHES.find(x=>x.id===id);
+ if(!m)return;
+ const dur=(m.pts[m.pts.length-1]||{t:60}).t+30;
+
+ // Override #pts onchange so editing a CV draft's shot/how is fast & smooth while winner edits keep the 3s guard
+ const ptsEl=$('#pts');
+ if(ptsEl){
+  ptsEl.onchange=e=>{
+   const t=e.target,d=t.dataset;
+   const i=+(d.pw??d.ph??d.ps);
+   const p=m.pts[i];
+   if(!p)return;
+   const field=d.pw!=null?'w':d.ph!=null?'how':'shot';
+   const nv=t.value;
+   if(field!=='w'&&p.cv&&p.cv.st==='draft'){
+    // Fast human correction on a CV draft — no 3s wait needed!
+    p.how=field==='how'?nv:p.cv.how;
+    p.shot=field==='shot'?nv:p.cv.shot;
+    p.cv.st='edited';
+    p.ed=1;
+    log('CV Assist','Edited CV draft',`${m.id} · point ${i+1} · ${field} → ${nv||'none'} (was CV ${p.cv.conf}%)`);
+    if(typeof SFX!=='undefined')SFX.play('pop');
+    const st=cvStats(m);if(st.drafts===0)m.cv.st='verified';
+    toast(`Point ${i+1} saved · overrides CV draft`);
+    render(true);
+    return;
+   }
+   const old=p[field];
+   const nm=v=>field==='w'?(v==='A'?m.a:m.b):(v||'none');
+   guard({t:`Edit point ${i+1}`,b:`${field==='w'?'Winner':field==='how'?'How it ended':'Shot type'}: <b>${nm(old)}</b> → <b>${nm(nv)}</b>${field==='w'?'<br>The score is recalculated from this point.':''}`,ok:'Save edit',fn:()=>{p[field]=nv;p.ed=1;if(p.cv&&field!=='w')p.cv.st='edited';log('Matches',`Edited ${field==='w'?'point winner':field==='how'?'point ending':'shot type'}`,`${m.id} · point ${i+1} · ${nm(old)} → ${nm(nv)}`);toast('Point '+(i+1)+' updated');m.sc=scoreOf(m).sc;render(true);}});
+   $('#modal .ib').onclick=()=>{closeModal();render(true);};
+   $$('#modal .btn.o').forEach(b=>b.onclick=()=>{closeModal();render(true);});
+  };
+ }
+
+ const runBtn=$('#cvRun'),reBtn=$('#cvRescan'),accAll=$('#cvAccAll'),needVid=$('#cvNeedVid');
+ if(runBtn)runBtn.onclick=()=>cvStartScan(m);
+ if(reBtn)reBtn.onclick=()=>{cvClearDrafts(m,'ready');cvStartScan(m);};
+ if(accAll)accAll.onclick=()=>cvAcceptHigh(m);
+ if(needVid)needVid.onclick=()=>mvAdd(m);
+
+ const jumpClip=i=>{
+  const p=m.pts[i];if(!p)return;
+  const prevT=i>0?(m.pts[i-1].t||0):0;
+  const cStart=p.cv?p.cv.clipStart:Math.max(0,Math.max(prevT+2,(p.t||20)-14));
+  const cEnd=p.cv?p.cv.clipEnd:(p.t||20)+1;
+  cvActiveClip={mId:id,i,start:cStart,end:cEnd};
+  const cb=$('#cvClipBar');
+  if(cb){cb.style.display='block';cb.style.left=(cStart/dur*100)+'%';cb.style.width=Math.max(1.5,((cEnd-cStart)/dur*100))+'%';}
+  const ph=$('#vPh');if(ph)ph.style.left=(cStart/dur*100)+'%';
+  const now=$('#vNow');if(now)now.textContent=cvFmtT(cStart);
+  const ve=$('#vEl'),vv=(m.vids||[]).find(y=>y.id===m.vsel)||{};
+  if(ve){try{ve.currentTime=Math.max(0,cStart+(vv.off||0));ve.play().catch(()=>{});}catch(_){}}
+  const cap=$('#vCap');
+  if(cap){
+   const cvInfo=p.cv?` · CV: ${p.cv.shot} ${p.cv.how} (${p.cv.conf}%)`:'';
+   cap.textContent=`🎬 Clip #${i+1} · ${cvFmtT(cStart)}–${cvFmtT(cEnd)}${p.cv?' ('+p.cv.rally+'-shot rally)':''}${cvInfo}`;
+  }
+  $$('.pt2').forEach((el,ix)=>el.classList.toggle('cur',ix===i));
+  const mv=$('.mvid');if(mv)mv.scrollIntoView({behavior:'smooth',block:'nearest'});
+ };
+
+ const origViewClick=$('#view').onclick;
+ $('#view').onclick=e=>{
+  const okb=e.target.closest('[data-cvok]');
+  if(okb){e.stopPropagation();cvAcceptOne(m,+okb.dataset.cvok);return;}
+  const cl=e.target.closest('[data-clip]');
+  if(cl){e.stopPropagation();jumpClip(+cl.dataset.clip);return;}
+  const fl=e.target.closest('[data-cvfilt]');
+  if(fl){e.stopPropagation();mFilt=mFilt===fl.dataset.cvfilt?'all':fl.dataset.cvfilt;render(true);return;}
+  const dm=e.target.closest('[data-cvdemo]');
+  if(dm){
+   e.stopPropagation();
+   const mode=dm.dataset.cvdemo;
+   if(mode==='none'){cvClearDrafts(m,'none');toast('Preview: No video uploaded');render(true);}
+   else if(mode==='ready'){cvClearDrafts(m,'ready');toast('Preview: Video aligned · ready to scan');render(true);}
+   else if(mode==='done'){cvClearDrafts(m,'ready');cvBuildDrafts(m);toast('Preview: CV drafts ready for review');render(true);}
+   else if(mode==='verified'){cvClearDrafts(m,'ready');cvBuildDrafts(m);m.pts.forEach(p=>{if(p.cv){p.how=p.cv.how;p.shot=p.cv.shot;p.cv.st='accepted';}});m.cv.st='verified';toast('Preview: All shots verified');render(true);}
+   return;
+  }
+  if(origViewClick)origViewClick.call($('#view'),e);
+ };
+};
+
+/* ================= Hook 2: Enhanced mvAdd (Add Video Modal with Auto-CV + Sample 60fps Video) ================= */
+const _origMvAdd=mvAdd;
+mvAdd=function(m){
+ cvInitMatch(m);
+ const st={k:'file',f:null,sample:false,autoCV:true};
+ const pt1=m.pts[0]?m.pts[0].t:0;
+ const first=!m.vids.length;
+ const draw=()=>`${mHead(first?'＋ Add the match video':'＋ Add another angle')}
+  <p class="gp" style="margin:0 0 10px">${first?'Upload a 60fps court video. Tara G! slices each rally from the umpire timestamps and runs CV Shot Assist.':'Each angle lines up with the same points, so you can switch cameras on any point.'}</p>
+  <span class="seg" id="vaK"><button type="button" class="${st.k==='file'?'on':''}" data-v="file">📁 Upload video</button><button type="button" class="${st.k==='live'?'on':''}" data-v="live">📡 Live link</button></span>
+  <div class="form" style="grid-template-columns:1fr;margin-top:12px">
+   ${st.k==='file'?`<label class="fl"><span>Video file (720p or 1080p @ 60fps recommended)</span><label class="btn o drop" style="justify-content:center"><input type="file" id="vaF" accept="video/*" hidden><span id="vaFn">${st.f?esc(st.f.name):st.sample?'✓ Sample · court_iphone_60fps.mov (420 MB)':'Choose a video · MP4 or MOV'}</span></label>
+    <div class="row" style="margin-top:6px"><button type="button" class="btn s o nw" id="vaSample" data-tip="Load a demo 60fps iPhone court video to test the full CV flow">🎬 Use sample 60fps court video</button><small style="color:var(--soft)">Phone Camera app · Action cam · Court PC</small></div></label>`
+   :`<label class="fl"><span>Stream link</span><input class="inp" id="vaU" type="url" placeholder="YouTube Live, Facebook Live or the court recorder link"><small>Lines up automatically using the stream clock.</small></label>`}
+   <label class="fl"><span>Camera or angle name</span><input class="inp" id="vaN" maxlength="28" value="${st.sample?esc(m.court+' · iPhone 60fps'):''}" placeholder="${first?m.court+' · iPhone 60fps':'Baseline angle'}"></label>
+   ${st.k==='file'?`<label class="fl"><span>Clock sync · optional (auto-aligned from iPhone/Android metadata)</span><input class="inp" id="vaT" placeholder="Auto · or type 0:42" inputmode="numeric" style="width:170px"><small>Leave blank for auto clock sync, or type when point 1 ends to fine-tune.</small></label>`
+   :`<label class="fl"><span>Fine-tune · optional</span><select class="inp" id="vaT" style="width:200px"><option value="0">Exact · no delay</option><option value="-3">Stream is 3 sec behind</option><option value="-8">Stream is 8 sec behind</option><option value="-15">Stream is 15 sec behind</option></select></label>`}
+   <label class="tg" style="margin-top:4px"><span>🤖 Auto-run CV Shot Assist after upload<small>Slices ${m.pts.length} rally clips &amp; drafts shot types (~₱${m.cv.costPhp})</small></span><input type="checkbox" id="vaCV" ${st.autoCV?'checked':''}></label>
+  </div>${mFoot(st.autoCV?'Upload & Run CV':'Add video','')}`;
+
+ const bind=()=>{
+  $('#vaK').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.k=b.dataset.v;modal(draw());bind();};
+  if($('#vaF'))$('#vaF').onchange=e=>{st.f=e.target.files[0]||null;st.sample=false;$('#vaFn').textContent=st.f?st.f.name:'Choose a video · MP4 or MOV';if(st.f&&!$('#vaN').value)$('#vaN').value=st.f.name.replace(/\.[^.]+$/,'').slice(0,28);};
+  if($('#vaSample'))$('#vaSample').onclick=()=>{st.sample=true;st.f=null;modal(draw());bind();};
+  if($('#vaCV'))$('#vaCV').onchange=e=>{st.autoCV=e.target.checked;const ok=mOK();if(ok)ok.textContent=st.autoCV?'Upload & Run CV':'Add video';};
+  mOK().onclick=()=>{
+   let v={id:nid(),n:$('#vaN').value.trim()||(first?m.court+' · iPhone 60fps':(st.k==='file'?'Uploaded angle':'Live stream'))};
+   if(st.k==='file'){
+    if(!st.f&&!st.sample)return toast('Choose a video file or tap "Use sample 60fps court video"');
+    const tm=$('#vaT').value.trim();let sec=0;
+    if(tm){const q=tm.split(':').map(Number);if(q.some(isNaN))return toast('Type the time like 0:42');sec=q.length>1?q[0]*60+q[1]:q[0];}
+    const fname=st.f?st.f.name:(m.court.toLowerCase().replace(/\s/g,'')+'_iphone60fps.mov');
+    Object.assign(v,{ic:'📱',kind:'file',url:st.f?URL.createObjectURL(st.f):'',src:`Uploaded · ${fname} · ${tm?'lined up from point 1':'auto-aligned by clock'}`,off:tm?sec-pt1:0,synced:true});
+    m.cv.syncedBy=tm?'Point 1 manual sync':'Video timestamp (auto)';
+   }else{
+    const u=$('#vaU').value.trim();if(!/^https?:\/\/\S+\.\S+/.test(u))return toast('Paste a full link starting with https://');
+    const y=ytId(u);Object.assign(v,{ic:'📡',kind:y?'url':'live',url:u,src:'Live · '+u,off:+$('#vaT').value,synced:true});
+    m.cv.syncedBy='Stream clock (auto)';
+   }
+   m.vids.push(v);m.vsel=v.id;m.cv.st='ready';
+   log('Matches','Added video',m.id+' · '+v.n);
+   closeModal();
+   if(st.autoCV){cvStartScan(m);}
+   else{toast('Video added · click Run CV Scan anytime');render(true);}
+  };
+ };
+ modal(draw());bind();
+};
+
+/* ================= Hook 3: #/matches Table CV Badges + Videographer Link Button ================= */
+const _origPMatches=P.matches,_origBMatches=B.matches,_origDrawMatches=drawMatches;
+P.matches=()=>{
+ let h=_origPMatches();
+ h=h.replace('<button class="btn o" id="mCsv">',`<button type="button" class="btn o nw" id="mVidLink" data-tip="Copy or open the 24h Videographer upload link">🎥 Videographer link</button><button class="btn o" id="mCsv">`);
+ return h;
+};
+drawMatches=()=>{
+ _origDrawMatches();
+ if(mTab==='disputes')return;
+ const rows=$$('#mB tbody tr[data-m]');
+ rows.forEach(tr=>{
+  const m=MATCHES.find(x=>x.id===tr.dataset.m);
+  if(!m)return;
+  const pill=cvMatchPill(m);
+  if(!pill)return;
+  const stCell=tr.children[7];
+  if(stCell)stCell.insertAdjacentHTML('beforeend',' '+pill);
+ });
+};
+B.matches=()=>{
+ _origBMatches();
+ const b=$('#mVidLink');
+ if(b)b.onclick=openVideoDropModal;
+};
+
+/* ================= Hook 4: Videographer Portal Tab inside #/drop ================= */
+function cvRenderVideoDrop(){
+ const evs=EV.filter(e=>e.state!=='draft');
+ if(!evs.some(x=>x.id===cvVidEv))cvVidEv=evs[0]?evs[0].id:'mp8';
+ const e=ev(cvVidEv);
+ const ms=MATCHES.filter(m=>m.ev===cvVidEv);
+ if(!ms.some(x=>x.id===cvVidMatch))cvVidMatch=ms[0]?ms[0].id:(MATCHES[0]&&MATCHES[0].id);
+ const m=MATCHES.find(x=>x.id===cvVidMatch)||MATCHES[0];
+ if(m)cvInitMatch(m);
+ const st=m?cvStats(m):{total:0,hi:0,check:0,drafts:0};
+ const recM=cvRecState.on?(MATCHES.find(x=>x.id===cvRecState.matchId)||m):m;
+
+ return `<div class="rl-dstat">
+  <div class="rl-dk"><span class="k">Event</span><b>${esc(e.name)}</b></div>
+  <div class="rl-dk"><span class="k">Selected match</span><b>${m?esc(m.id+' · '+m.court):'—'}</b></div>
+  <div class="rl-dk"><span class="k">CV Shot Assist</span><b style="color:${m&&m.cv.st==='done'?'var(--ok)':'var(--ink)'}">${!m?'—':m.cv.st==='scanning'?`Scanning ${m.cv.pct}%`:m.cv.st==='done'?`${st.hi} high · ${st.check} check`:m.cv.st==='verified'?'All verified ✓':'Auto-runs on upload'}</b></div>
+ </div>
+ <div class="card" style="margin-bottom:14px">
+  <div class="row" style="gap:10px;flex-wrap:wrap">
+   <label class="fl" style="min-width:200px;flex:1"><span>Event</span><select class="inp" id="cvDEv">${evs.map(x=>`<option value="${x.id}" ${x.id===cvVidEv?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+   <label class="fl" style="min-width:240px;flex:1.4"><span>Court &amp; match</span><select class="inp" id="cvDM">${(ms.length?ms:MATCHES.slice(0,5)).map(x=>{cvInitMatch(x);return `<option value="${x.id}" ${x.id===cvVidMatch?'selected':''}>${esc(x.court)} · ${esc(x.a)} vs ${esc(x.b)} (${x.mode} · ${x.sc})</option>`;}).join('')}</select></label>
+   ${m?`<button type="button" class="btn s o nw" id="cvDOpen" style="align-self:flex-end" data-tip="Inspect this match in Video Review">Open Video Review →</button>`:''}
+  </div>
+ </div>
+ <div class="cv-vgrid">
+  <div class="card">
+   <div class="row"><h3 class="disp nw" style="margin:0">1 · Upload 60fps</h3><span class="pill mint ml nw">Recommended</span></div>
+   <div class="note">Record with your phone's <b>Camera app</b> (720p or 1080p @ 60fps). Tap below right after match point — Tara G! aligns timestamps and runs CV Shot Assist automatically.</div>
+   <label class="drop" id="cvVDrop"><span style="font-size:32px">🎥</span><b>Drop or choose match video</b><span class="k" style="text-transform:none;letter-spacing:0">MP4 · MOV (HEVC) · Auto clock sync</span><span class="btn s">Choose video</span><input type="file" id="cvVIn" accept="video/*" hidden></label>
+   <div class="row" style="flex-wrap:wrap"><button type="button" class="btn s nw" id="cvVSim" data-tip="Simulate uploading a 60fps iPhone recording and running CV Shot Assist">🎬 Simulate 60fps upload &amp; run CV</button><span class="k ml nw">~₱${m?m.cv.costPhp:4} GPU cost</span></div>
+   <div class="cv-uplist">${cvUploads.map(u=>`<div class="stline"><span class="nw"><b>${esc(u.mId)}</b> · ${esc(u.name)}</span><span class="k nw ml">${esc(u.size)}</span><button type="button" class="btn s o nw" data-cvgo="${esc(u.mId)}">Review →</button></div>`).join('')}</div>
+  </div>
+  <div class="card">
+   <div class="row"><h3 class="disp nw" style="margin:0">2 · Live Recorder</h3><span class="pill gold ml nw">Beta</span></div>
+   <div class="cv-cam">
+    <div class="cv-cam-top">
+     <span class="pill ${cvRecState.on?'red':'dark'} nw"><i class="cv-rec-dot ${cvRecState.on?'':'off'}"></i> ${cvRecState.on?'REC '+cvFmtT(cvRecState.sec):'STANDBY'}</span>
+     <span class="pill dark nw">720p · 60fps</span>
+     <span class="pill dark ml nw">${recM?esc(recM.court):'Court 1'}</span>
+    </div>
+    <div class="cv-cam-stage">
+     <div class="cv-court-mini ${recM&&recM.sport==='pickleball'?'pb':''}"></div>
+     <small style="color:#FFF6E8;font-weight:700">${cvRecState.on?'Uploading 30-second chunks live to Cloudflare R2…':'Place phone high behind the fence showing all 4 corners'}</small>
+    </div>
+    ${cvRecState.chunks.length?`<div class="cv-chunks">${cvRecState.chunks.map(c=>`<span class="cv-chunk ${c.up?'up':''}">${c.up?'⏳':'✓'} Chunk #${c.n} · ${c.mb} MB</span>`).join('')}</div>`:''}
+   </div>
+   <div class="row" style="flex-wrap:wrap">
+    ${cvRecState.on
+     ?`<button type="button" class="btn s nw" style="background:var(--red);color:#fff" id="cvRecStop">⏹ Stop Match &amp; Run CV</button>`
+     :`<button type="button" class="btn s nw" id="cvRecStart">● Start Recording (30s chunks)</button>`}
+    <span class="k ml nw">${cvRecState.chunks.length} chunk${cvRecState.chunks.length===1?'':'s'} synced</span>
+   </div>
+   <div class="note" style="margin-top:auto"><b>Heads up:</b> Best on shaded courts with a power bank. In hot sun or on iOS Safari, use the native Camera app + Upload on the left so the phone won't overheat.</div>
+  </div>
+ </div>`;
+}
+
+function cvHookDrop(){
+ const _pDrop=P.drop,_bDrop=B.drop;
+ if(!_pDrop||_pDrop._cvWrapped)return;
+ P.drop=()=>{
+  const tabBar=`<div class="row" style="margin-bottom:14px;flex-wrap:wrap"><span class="seg" id="cvDropSeg"><button type="button" class="${cvDropTab==='photos'?'on':''}" data-v="photos">📸 Photos Drop</button><button type="button" class="${cvDropTab==='video'?'on':''}" data-v="video">🎥 Match Video &amp; Recorder</button></span><span class="k ml nw">Zero-login 24h crew portal</span></div>`;
+  if(cvDropTab==='photos')return tabBar+_pDrop();
+  return tabBar+cvRenderVideoDrop();
+ };
+ P.drop._cvWrapped=true;
+ B.drop=()=>{
+  const seg=$('#cvDropSeg');
+  if(seg)seg.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   cvDropTab=b.dataset.v;render(true);
+  };
+  if(cvDropTab==='photos'){_bDrop();return;}
+  const evSel=$('#cvDEv'),mSel=$('#cvDM'),openBtn=$('#cvDOpen'),simBtn=$('#cvVSim'),vIn=$('#cvVIn'),rStart=$('#cvRecStart'),rStop=$('#cvRecStop');
+  if(evSel)evSel.onchange=e=>{cvVidEv=e.target.value;render(true);};
+  if(mSel)mSel.onchange=e=>{cvVidMatch=e.target.value;render(true);};
+  if(openBtn)openBtn.onclick=()=>go('match-'+cvVidMatch);
+
+  const attachAndScan=(fileName,sizeLabel)=>{
+   const m=MATCHES.find(x=>x.id===cvVidMatch);if(!m)return;
+   cvInitMatch(m);
+   const v={id:nid(),n:`${m.court} · Videographer 60fps`,ic:'📱',kind:'file',src:`Uploaded via Videographer Portal · ${fileName} · auto-aligned`,off:0,synced:true};
+   m.vids.push(v);m.vsel=v.id;m.cv.syncedBy='Video timestamp (auto)';
+   cvUploads.unshift({id:nid(),mId:m.id,ev:m.ev,name:fileName,size:sizeLabel,sync:'Auto-aligned',st:'scanning'});
+   log('CV Assist','Videographer upload',`${m.id} · ${fileName}`);
+   cvStartScan(m);
+  };
+
+  if(vIn)vIn.onchange=e=>{const f=e.target.files[0];if(f)attachAndScan(f.name,Math.max(12,Math.round(f.size/1048576))+' MB · 60fps');};
+  if(simBtn)simBtn.onclick=()=>{
+   const m=MATCHES.find(x=>x.id===cvVidMatch);if(!m)return;
+   attachAndScan(m.court.toLowerCase().replace(/\s/g,'')+'_iphone60fps.mov','418 MB · 720p 60fps');
+  };
+  if(rStart)rStart.onclick=()=>{
+   if(cvRecState.timer)clearInterval(cvRecState.timer);
+   cvRecState={on:true,sec:0,chunks:[{n:1,mb:16,up:true}],timer:null,matchId:cvVidMatch};
+   if(typeof SFX!=='undefined')SFX.play('pop');
+   cvRecState.timer=setInterval(()=>{
+    cvRecState.sec+=10;
+    const last=cvRecState.chunks[cvRecState.chunks.length-1];
+    if(last)last.up=false;
+    if(cvRecState.sec%30===0){
+     cvRecState.chunks.push({n:cvRecState.chunks.length+1,mb:15+(cvRecState.chunks.length%5),up:true});
+    }
+    if(curHash()==='#/drop'&&cvDropTab==='video')render(true);
+   },1400);
+   render(true);
+  };
+  if(rStop)rStop.onclick=()=>{
+   if(cvRecState.timer)clearInterval(cvRecState.timer);
+   const totalMb=cvRecState.chunks.reduce((a,c)=>a+c.mb,0)||36;
+   const targetId=cvRecState.matchId||cvVidMatch;
+   cvRecState={on:false,sec:0,chunks:[],timer:null,matchId:targetId};
+   cvVidMatch=targetId;
+   attachAndScan(`${targetId.toLowerCase()}_chunked_60fps.mp4`,`${totalMb} MB · chunked 60fps`);
+  };
+  $$('[data-cvgo]').forEach(b=>b.onclick=()=>go('match-'+b.dataset.cvgo));
+ };
+ B.drop._cvWrapped=true;
+}
+
+cvSeedDefaults();
+cvHookDrop();
 
 /* ===== Preview-only Floating Tweaks Inspector (tweaks.js · loaded last) ===== */
 (()=>{
