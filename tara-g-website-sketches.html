@@ -2324,7 +2324,7 @@ html,body{overflow-x:clip;max-width:100%}
     <div style="min-width:0">
       <div class="pnm disp">Migs Santos</div>
       <div class="handle">tarag.ph/<b>@migs</b><button onclick="this.textContent='Copied ✓'">⧉ Copy</button></div>
-      <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><span class="pill" id="profCallsignPill">🎙️ Announcer Callsign: "The Wall"</span><span class="pill">🎾 Tennis</span><span class="pill o">Righty</span><span class="pill mint">🔥 3 win streak</span><span class="pill o">⭐ First appearance · Aug 3, 2026</span></div>
+      <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><span class="pill">🎾 Tennis</span><span class="pill o">Righty</span><span class="pill mint">🔥 3 win streak</span><span class="pill o">⭐ First appearance · Aug 3, 2026</span></div>
     </div>
     <div class="form10 card"><div class="row"><span class="k">Form · last 10</span><b class="ml disp" style="font-size:20px">8–2</b></div>
       <div class="fchips" id="fchips"></div>
@@ -2800,7 +2800,6 @@ html,body{overflow-x:clip;max-width:100%}
           <label class="fl"><span>First name</span><input class="inp" value="Miguel"></label>
           <label class="fl"><span>Last name</span><input class="inp" value="Santos"></label>
           <label class="fl"><span>Nickname</span><input class="inp" value="Migs"></label>
-          <label class="fl"><span>🎙️ Announcer Callsign</span><input class="inp" id="acctCallsign" value="The Wall" maxlength="24" placeholder="e.g. The Wall"></label>
           <label class="fl"><span>Birthday</span><input class="inp" type="date" value="1996-05-14"></label>
           <label class="fl"><span>Gender</span><select class="inp"><option>Male</option><option>Female</option></select></label>
           <label class="fl"><span>Mobile</span><input class="inp" placeholder="09XX XXX XXXX"></label>
@@ -4368,7 +4367,7 @@ document.getElementById('lgT').addEventListener('click',e=>{const b=e.target.clo
   lay.insertAdjacentHTML('beforebegin',`<div class="evfilm"><div class="efh">${hd}</div><div class="efr" tabindex="0" aria-label="Photo strip, hover to pause"><div class="eft">${fr}${fr}</div></div></div>`);};
  new MutationObserver(add).observe(root,{childList:true});add();})();
 
-/* ===== UNIFIED FLOATING TWEAKS PILL & PANEL (Role Switcher + Route-Aware Page State + Callsign Sync) ===== */
+/* ===== UNIFIED FLOATING TWEAKS PILL & PANEL (Role Switcher + Route-Aware Page State) ===== */
 (function(){
  document.body.insertAdjacentHTML('beforeend',`
   <button class="tw-pill" id="twPill" type="button" aria-expanded="false" aria-controls="twPanel">🎛️ Tweaks</button>
