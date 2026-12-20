@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tara G! — Prototype Previews (v51)</title>
+<title>Tara G! — Prototype Previews (v144)</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -32,6 +32,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sys
 .links{display:flex;flex-wrap:wrap;gap:6px}
 .qlink{text-decoration:none;color:var(--ink);background:var(--chip);border:2px solid var(--bd);border-radius:10px;padding:4px 9px;font-size:12px;font-weight:700;white-space:nowrap}
 .qlink:hover{background:var(--gold)}
+.qlink.new{background:var(--lime)}
 .btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--lime);border:3px solid var(--bd);border-radius:12px;box-shadow:3px 3px 0 var(--bd);padding:10px 14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;white-space:nowrap;transition:transform .12s}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--bd)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--bd)}
@@ -40,28 +41,29 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sys
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand disp"><span class="badge">Tara G!</span><span class="nw">Live Prototype Previews · v51</span></div>
-    <span class="pill mint nw">🎾 🥒 Naga City · Offline-first HTML Specs</span>
+    <div class="brand disp"><span class="badge">Tara G!</span><span class="nw">Live Prototype Previews · v144</span></div>
+    <span class="pill mint nw">🎾 🥒 Naga City · Synced with live v143 Event Composer &amp; Event Page</span>
   </header>
 
   <div class="tipbar">
-    <span class="pill nw">🎛️ Tweaks</span>
-    <span>Tap the floating <b>🎛️ Tweaks</b> button (bottom-right) on any screen to switch <b>page states</b> (0 joined, not started, full, live, ended) and <b>user roles</b> (Owner, Host, Umpire, Media, Player) in one click.</span>
+    <span class="pill nw">✨ New in v144</span>
+    <span><b>Admin CMS</b> now includes the live <b>v143 8-step Event Composer</b> (Money &amp; Game Plan panel, scoring &amp; queue help cards, itemized costs) and redesigned <b>Event Page</b> (shared Money &amp; Game Plan sidebar, embedded <b>🎟️ Raffle</b> tab, and editable <b>Expenses</b> cost lines). Tap <b>🎛️ Tweaks</b> (bottom-right) to switch states and roles.</span>
   </div>
 
   <main class="grid">
     <section class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <span class="pill gold nw">Admin CMS · v51</span>
+        <span class="pill gold nw">Admin CMS · v144</span>
         <span class="pill nw">40+ screens</span>
       </div>
       <h2 class="disp nw">Admin CMS + TV + Voice</h2>
-      <p class="desc">Live queue engine, Raffle 2.0 (Slot / Wheel / Smash Drop), 1-TV Lobby Master, Offline Voice Packs, Umpire App &amp; Media Drop.</p>
+      <p class="desc">8-step Event Composer, Event Page (Money, Raffle &amp; editable Expenses), Live queue engine, TV screens 2.0, Voice Packs &amp; Umpire App.</p>
       <div class="links">
+        <a class="qlink new" href="tara-g-admin.html#/meet-new">✨ 8-Step Event Composer</a>
+        <a class="qlink new" href="tara-g-admin.html#/ev-mp8">✨ Event Page (Money / Raffle / Expenses)</a>
+        <a class="qlink" href="tara-g-admin.html#/events">Events</a>
         <a class="qlink" href="tara-g-admin.html#/live">Live control</a>
         <a class="qlink" href="tara-g-admin.html#/tv">TV screens 2.0</a>
-        <a class="qlink" href="tara-g-admin.html#/tvlive">1-TV Lobby Live</a>
-        <a class="qlink" href="tara-g-admin.html#/tvnext">Tale of the Tape</a>
         <a class="qlink" href="tara-g-admin.html#/raffle">Raffle styles</a>
         <a class="qlink" href="tara-g-admin.html#/voices">Voice packs</a>
         <a class="qlink" href="tara-g-admin.html#/ump">Umpire App</a>
